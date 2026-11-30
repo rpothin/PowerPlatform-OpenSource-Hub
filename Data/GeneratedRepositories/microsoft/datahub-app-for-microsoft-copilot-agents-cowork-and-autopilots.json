@@ -30,7 +30,7 @@
   },
   "forkCount": 2,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "Analytics Hub installer 0.6.9",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "JavaScript"
   },
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/security/policy",
   "stargazerCount": 16,
   "watchers": {
     "totalCount": 1
@@ -80,6 +80,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 17,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-11-29T11:08:36.176Z",
-  "_workflowRunId": "46255724066"
+  "_generatedAt": "2026-11-30T11:10:19.016Z",
+  "_workflowRunId": "46406723216"
 }
