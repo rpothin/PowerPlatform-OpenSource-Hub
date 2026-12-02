@@ -6,10 +6,10 @@
   "hasIssues": true,
   "homepage": "https://dataverse.org",
   "isArchived": false,
-  "language": "",
+  "language": "Python",
   "license": null,
   "name": "dataverse-pm",
-  "openIssuesCount": 198,
+  "openIssuesCount": 193,
   "owner": {
     "id": "675237",
     "is_bot": false,
@@ -17,7 +17,7 @@
     "type": "Organization",
     "url": "https://github.com/IQSS"
   },
-  "updatedAt": "2026-11-10T18:34:59Z",
+  "updatedAt": "2026-12-01T18:48:49Z",
   "url": "https://github.com/IQSS/dataverse-pm",
   "codeOfConduct": null,
   "forkCount": 0,
@@ -25,7 +25,9 @@
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
-  "primaryLanguage": null,
+  "primaryLanguage": {
+    "name": "Python"
+  },
   "securityPolicyUrl": null,
   "stargazerCount": 6,
   "watchers": {
@@ -36,7 +38,9 @@
     "development",
     "project-management"
   ],
-  "languages": [],
+  "languages": [
+    "Python"
+  ],
   "openedGoodFirstIssues": 0,
   "hasGoodFirstIssues": false,
   "openedHelpWantedIssues": 0,
@@ -44,6 +48,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 22,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-01T11:12:50.110Z",
-  "_workflowRunId": "46634167659"
+  "_generatedAt": "2026-12-02T11:13:17.024Z",
+  "_workflowRunId": "46868954325"
 }
