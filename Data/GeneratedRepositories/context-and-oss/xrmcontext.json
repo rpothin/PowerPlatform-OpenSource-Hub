@@ -28,7 +28,12 @@
   "fundingLinks": [],
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
-  "latestRelease": null,
+  "latestRelease": {
+    "name": "Release 4.0.0-beta.29",
+    "tagName": "4.0.0-beta.29",
+    "url": "https://github.com/context-and-oss/XrmContext/releases/tag/4.0.0-beta.29",
+    "publishedAt": "2026-12-02T11:11:42Z"
+  },
   "primaryLanguage": {
     "name": "F#"
   },
@@ -63,6 +68,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 77,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-11-30T11:10:19.016Z",
-  "_workflowRunId": "46406723216"
+  "_generatedAt": "2026-12-02T11:13:17.024Z",
+  "_workflowRunId": "46868954325"
 }
