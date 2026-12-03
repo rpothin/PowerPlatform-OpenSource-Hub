@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "Federal-Business-Applications",
-  "openIssuesCount": 2,
+  "openIssuesCount": 1,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -30,13 +30,13 @@
   },
   "forkCount": 82,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "PowerShell"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/Federal-Business-Applications/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 224,
   "watchers": {
     "totalCount": 40
@@ -60,6 +60,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 264,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-02T11:13:17.024Z",
-  "_workflowRunId": "46868954325"
+  "_generatedAt": "2026-12-03T11:12:28.726Z",
+  "_workflowRunId": "47093589299"
 }
