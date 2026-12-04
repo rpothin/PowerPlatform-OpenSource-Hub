@@ -21,16 +21,16 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-11-28T19:22:27Z",
+  "updatedAt": "2026-12-03T21:06:29Z",
   "url": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots",
   "codeOfConduct": {
     "key": "other",
     "name": "Other",
     "url": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/blob/main/CODE_OF_CONDUCT.md"
   },
-  "forkCount": 2,
+  "forkCount": 3,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "Analytics Hub installer 0.6.9",
@@ -41,8 +41,8 @@
   "primaryLanguage": {
     "name": "JavaScript"
   },
-  "securityPolicyUrl": null,
-  "stargazerCount": 16,
+  "securityPolicyUrl": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/security/policy",
+  "stargazerCount": 17,
   "watchers": {
     "totalCount": 1
   },
@@ -78,8 +78,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 17,
+  "popularityScore": 18,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-03T11:12:28.726Z",
-  "_workflowRunId": "47093589299"
+  "_generatedAt": "2026-12-04T11:09:35.119Z",
+  "_workflowRunId": "47322552867"
 }
