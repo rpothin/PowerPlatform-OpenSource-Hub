@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "OfficeAgent.NET",
-  "openIssuesCount": 47,
+  "openIssuesCount": 46,
   "owner": {
     "id": "15196980",
     "is_bot": false,
@@ -33,10 +33,10 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "OfficeAgent.NET 1.3.2",
-    "tagName": "v1.3.2",
-    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.3.2",
-    "publishedAt": "2026-11-26T08:03:38Z"
+    "name": "OfficeAgent.NET 1.4.0",
+    "tagName": "v1.4.0",
+    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.4.0",
+    "publishedAt": "2026-12-09T08:35:49Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -73,6 +73,8 @@
     "Python",
     "PowerShell",
     "Bicep",
+    "Shell",
+    "HTML",
     "Dockerfile"
   ],
   "openedGoodFirstIssues": 10,
@@ -82,6 +84,6 @@
   "openedToContributionsIssues": 16,
   "popularityScore": 31,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-09T11:11:12.367Z",
+  "_workflowRunId": "48288729865"
 }
