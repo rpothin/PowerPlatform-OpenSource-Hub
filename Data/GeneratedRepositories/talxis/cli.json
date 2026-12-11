@@ -1,7 +1,7 @@
 {
   "createdAt": "2025-07-31T08:43:55Z",
   "description": "Provide your coding agent with tools and skills to make it build, check, deploy and troubleshoot Dataverse solutions.",
-  "fullName": "TALXIS/tools-cli",
+  "fullName": "TALXIS/cli",
   "repositoryId": 1029571793,
   "hasIssues": true,
   "homepage": "",
@@ -12,7 +12,7 @@
     "name": "MIT License",
     "url": "https://api.github.com/licenses/mit"
   },
-  "name": "tools-cli",
+  "name": "cli",
   "openIssuesCount": 149,
   "owner": {
     "id": "72007852",
@@ -21,8 +21,8 @@
     "type": "Organization",
     "url": "https://github.com/TALXIS"
   },
-  "updatedAt": "2026-12-10T10:41:12Z",
-  "url": "https://github.com/TALXIS/tools-cli",
+  "updatedAt": "2026-12-10T12:45:52Z",
+  "url": "https://github.com/TALXIS/cli",
   "codeOfConduct": null,
   "forkCount": 10,
   "fundingLinks": [],
@@ -31,7 +31,7 @@
   "latestRelease": {
     "name": "v1.24.0",
     "tagName": "v1.24.0",
-    "url": "https://github.com/TALXIS/tools-cli/releases/tag/v1.24.0",
+    "url": "https://github.com/TALXIS/cli/releases/tag/v1.24.0",
     "publishedAt": "2026-11-18T09:54:36Z"
   },
   "primaryLanguage": {
@@ -63,6 +63,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 22,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-10T11:11:39.907Z",
-  "_workflowRunId": "48532805168"
+  "_generatedAt": "2026-12-11T11:11:02.483Z",
+  "_workflowRunId": "48770615443"
 }
