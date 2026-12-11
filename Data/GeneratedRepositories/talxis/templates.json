@@ -1,7 +1,7 @@
 {
   "createdAt": "2024-06-09T11:44:37Z",
-  "description": "Initialize Power Platform solution components locally via a collection of templates (code-first approach).",
-  "fullName": "TALXIS/tools-devkit-templates",
+  "description": "A code-first replacement for Power Apps Maker: create Power Platform components locally from 50+ templates, by hand or with your coding agent.",
+  "fullName": "TALXIS/templates",
   "repositoryId": 812612420,
   "hasIssues": true,
   "homepage": "",
@@ -12,7 +12,7 @@
     "name": "MIT License",
     "url": "https://api.github.com/licenses/mit"
   },
-  "name": "tools-devkit-templates",
+  "name": "templates",
   "openIssuesCount": 80,
   "owner": {
     "id": "72007852",
@@ -21,8 +21,8 @@
     "type": "Organization",
     "url": "https://github.com/TALXIS"
   },
-  "updatedAt": "2026-10-28T15:20:54Z",
-  "url": "https://github.com/TALXIS/tools-devkit-templates",
+  "updatedAt": "2026-12-10T13:07:48Z",
+  "url": "https://github.com/TALXIS/templates",
   "codeOfConduct": null,
   "forkCount": 7,
   "fundingLinks": [],
@@ -31,7 +31,7 @@
   "latestRelease": {
     "name": "v1.26.1",
     "tagName": "v1.26.1",
-    "url": "https://github.com/TALXIS/tools-devkit-templates/releases/tag/v1.26.1",
+    "url": "https://github.com/TALXIS/templates/releases/tag/v1.26.1",
     "publishedAt": "2026-11-16T11:01:00Z"
   },
   "primaryLanguage": {
@@ -65,6 +65,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 21,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-10T11:11:39.907Z",
-  "_workflowRunId": "48532805168"
+  "_generatedAt": "2026-12-11T11:11:02.483Z",
+  "_workflowRunId": "48770615443"
 }
