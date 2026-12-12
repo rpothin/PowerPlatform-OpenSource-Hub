@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-11T10:59:15Z",
+  "updatedAt": "2026-12-12T03:24:13Z",
   "url": "https://github.com/microsoft/skill-recorder",
   "codeOfConduct": {
     "key": "other",
@@ -30,7 +30,7 @@
   },
   "forkCount": 677,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
     "name": "Skill Recorder v0.9.4",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "TypeScript"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/skill-recorder/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 6014,
   "watchers": {
     "totalCount": 31
@@ -74,6 +74,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 6045,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-11T11:11:02.483Z",
-  "_workflowRunId": "48770615443"
+  "_generatedAt": "2026-12-12T11:09:31.381Z",
+  "_workflowRunId": "48966991459"
 }
