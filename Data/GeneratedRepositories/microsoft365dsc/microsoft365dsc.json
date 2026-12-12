@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "Microsoft365DSC",
-  "openIssuesCount": 52,
+  "openIssuesCount": 55,
   "owner": {
     "id": "270493417",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/Microsoft365DSC"
   },
-  "updatedAt": "2026-12-09T12:46:39Z",
+  "updatedAt": "2026-12-12T08:34:11Z",
   "url": "https://github.com/Microsoft365DSC/Microsoft365DSC",
   "codeOfConduct": {
     "key": "contributor_covenant",
@@ -30,7 +30,7 @@
   },
   "forkCount": 685,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
     "name": "Release 2.26.1209.1",
@@ -41,8 +41,8 @@
   "primaryLanguage": {
     "name": "PowerShell"
   },
-  "securityPolicyUrl": "https://github.com/Microsoft365DSC/Microsoft365DSC/security/policy",
-  "stargazerCount": 2481,
+  "securityPolicyUrl": null,
+  "stargazerCount": 2482,
   "watchers": {
     "totalCount": 115
   },
@@ -79,8 +79,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 2596,
+  "popularityScore": 2597,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-11T11:11:02.483Z",
-  "_workflowRunId": "48770615443"
+  "_generatedAt": "2026-12-12T11:09:31.381Z",
+  "_workflowRunId": "48966991459"
 }

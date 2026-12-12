@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "terraform-provider-power-platform",
-  "openIssuesCount": 32,
+  "openIssuesCount": 33,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -30,7 +30,7 @@
   },
   "forkCount": 26,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
     "name": "v4.3.0",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "Go"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/terraform-provider-power-platform/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 67,
   "watchers": {
     "totalCount": 14
@@ -64,6 +64,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 81,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-11T11:11:02.483Z",
-  "_workflowRunId": "48770615443"
+  "_generatedAt": "2026-12-12T11:09:31.381Z",
+  "_workflowRunId": "48966991459"
 }
