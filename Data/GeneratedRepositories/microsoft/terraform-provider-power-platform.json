@@ -30,7 +30,7 @@
   },
   "forkCount": 26,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "v4.3.0",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "Go"
   },
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/terraform-provider-power-platform/security/policy",
   "stargazerCount": 67,
   "watchers": {
     "totalCount": 14
@@ -64,6 +64,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 81,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-12T11:09:31.381Z",
-  "_workflowRunId": "48966991459"
+  "_generatedAt": "2026-12-13T11:09:36.811Z",
+  "_workflowRunId": "49102129001"
 }

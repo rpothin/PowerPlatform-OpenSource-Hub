@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "Rnwood.Dataverse.Data.PowerShell",
-  "openIssuesCount": 17,
+  "openIssuesCount": 16,
   "owner": {
     "id": "274233328",
     "is_bot": false,
@@ -29,10 +29,10 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "4.0.0",
-    "tagName": "4.0.0",
-    "url": "https://github.com/ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell/releases/tag/4.0.0",
-    "publishedAt": "2026-12-11T14:31:30Z"
+    "name": "4.1.0",
+    "tagName": "4.1.0",
+    "url": "https://github.com/ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell/releases/tag/4.1.0",
+    "publishedAt": "2026-12-12T12:49:11Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -50,8 +50,7 @@
   ],
   "languages": [
     "C#",
-    "PowerShell",
-    "JavaScript"
+    "PowerShell"
   ],
   "openedGoodFirstIssues": 0,
   "hasGoodFirstIssues": false,
@@ -60,6 +59,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 27,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-12T11:09:31.381Z",
-  "_workflowRunId": "48966991459"
+  "_generatedAt": "2026-12-13T11:09:36.811Z",
+  "_workflowRunId": "49102129001"
 }
