@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "FastTrack",
-  "openIssuesCount": 4,
+  "openIssuesCount": 0,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-08T21:27:41Z",
+  "updatedAt": "2026-12-15T20:28:44Z",
   "url": "https://github.com/microsoft/FastTrack",
   "codeOfConduct": {
     "key": "other",
@@ -30,14 +30,14 @@
   },
   "forkCount": 131,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "HTML"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/FastTrack/security/policy",
-  "stargazerCount": 236,
+  "securityPolicyUrl": null,
+  "stargazerCount": 237,
   "watchers": {
     "totalCount": 32
   },
@@ -68,8 +68,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 268,
+  "popularityScore": 269,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-15T11:11:25.508Z",
-  "_workflowRunId": "49526493762"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

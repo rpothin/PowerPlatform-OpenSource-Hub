@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-09T15:53:43Z",
+  "updatedAt": "2026-12-15T21:25:06Z",
   "url": "https://github.com/microsoft/Agents",
   "codeOfConduct": {
     "key": "other",
@@ -30,14 +30,14 @@
   },
   "forkCount": 351,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "TypeScript"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/Agents/security/policy",
-  "stargazerCount": 1128,
+  "securityPolicyUrl": null,
+  "stargazerCount": 1130,
   "watchers": {
     "totalCount": 32
   },
@@ -66,8 +66,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 1160,
+  "popularityScore": 1162,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-15T11:11:25.508Z",
-  "_workflowRunId": "49526493762"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }
