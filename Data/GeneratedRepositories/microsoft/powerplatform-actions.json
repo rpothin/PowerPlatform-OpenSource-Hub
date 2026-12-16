@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "powerplatform-actions",
-  "openIssuesCount": 63,
+  "openIssuesCount": 62,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-11-13T11:19:40Z",
+  "updatedAt": "2026-12-15T16:36:32Z",
   "url": "https://github.com/microsoft/powerplatform-actions",
   "codeOfConduct": {
     "key": "other",
@@ -33,16 +33,16 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "Updated pac cli to 2.7, node to V24",
-    "tagName": "v1.9.2",
-    "url": "https://github.com/microsoft/powerplatform-actions/releases/tag/v1.9.2",
-    "publishedAt": "2026-05-14T01:37:10Z"
+    "name": "v1.9.3: PAC installer package-source isolation",
+    "tagName": "v1.9.3",
+    "url": "https://github.com/microsoft/powerplatform-actions/releases/tag/v1.9.3",
+    "publishedAt": "2026-12-15T23:22:49Z"
   },
   "primaryLanguage": {
     "name": "TypeScript"
   },
   "securityPolicyUrl": "https://github.com/microsoft/powerplatform-actions/security/policy",
-  "stargazerCount": 310,
+  "stargazerCount": 312,
   "watchers": {
     "totalCount": 30
   },
@@ -61,8 +61,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 340,
+  "popularityScore": 342,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-15T11:11:25.508Z",
-  "_workflowRunId": "49526493762"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }
