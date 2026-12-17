@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "Dataverse-skills",
-  "openIssuesCount": 49,
+  "openIssuesCount": 50,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -30,7 +30,7 @@
   },
   "forkCount": 69,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "v1.20.0",
@@ -39,7 +39,7 @@
     "publishedAt": "2026-12-01T19:04:45Z"
   },
   "primaryLanguage": null,
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/Dataverse-skills/security/policy",
   "stargazerCount": 271,
   "watchers": {
     "totalCount": 4
@@ -66,6 +66,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 275,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-16T11:08:55.548Z",
-  "_workflowRunId": "49782423536"
+  "_generatedAt": "2026-12-17T11:08:13.736Z",
+  "_workflowRunId": "50038656501"
 }
