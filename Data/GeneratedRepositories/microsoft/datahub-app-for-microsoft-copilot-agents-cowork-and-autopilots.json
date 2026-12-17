@@ -6,14 +6,14 @@
   "hasIssues": true,
   "homepage": "",
   "isArchived": false,
-  "language": "JavaScript",
+  "language": "TypeScript",
   "license": {
     "key": "mit",
     "name": "MIT License",
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots",
-  "openIssuesCount": 35,
+  "openIssuesCount": 41,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-03T21:06:29Z",
+  "updatedAt": "2026-12-13T09:29:24Z",
   "url": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots",
   "codeOfConduct": {
     "key": "other",
@@ -30,19 +30,19 @@
   },
   "forkCount": 3,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
-    "name": "Analytics Hub installer 0.6.9",
-    "tagName": "installer-v0.6.9",
-    "url": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/releases/tag/installer-v0.6.9",
-    "publishedAt": "2026-11-03T16:07:19Z"
+    "name": "DataHub App installer 0.8.0",
+    "tagName": "installer-v0.8.0",
+    "url": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/releases/tag/installer-v0.8.0",
+    "publishedAt": "2026-12-16T09:04:31Z"
   },
   "primaryLanguage": {
-    "name": "JavaScript"
+    "name": "TypeScript"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/security/policy",
-  "stargazerCount": 17,
+  "securityPolicyUrl": null,
+  "stargazerCount": 19,
   "watchers": {
     "totalCount": 1
   },
@@ -60,8 +60,8 @@
     "purview"
   ],
   "languages": [
-    "JavaScript",
     "TypeScript",
+    "JavaScript",
     "Python",
     "Jupyter Notebook",
     "DAX",
@@ -79,8 +79,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 18,
+  "popularityScore": 20,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

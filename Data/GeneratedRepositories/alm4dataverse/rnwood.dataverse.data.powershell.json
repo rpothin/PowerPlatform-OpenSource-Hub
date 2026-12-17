@@ -4,7 +4,7 @@
   "fullName": "ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell",
   "repositoryId": 649006450,
   "hasIssues": true,
-  "homepage": "",
+  "homepage": "https://alm4dataverse.github.io/powershell/",
   "isArchived": false,
   "language": "C#",
   "license": {
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/ALM4Dataverse"
   },
-  "updatedAt": "2026-12-01T19:26:43Z",
+  "updatedAt": "2026-12-16T07:29:02Z",
   "url": "https://github.com/ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell",
   "codeOfConduct": null,
   "forkCount": 3,
@@ -29,10 +29,10 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "3.5.5",
-    "tagName": "3.5.5",
-    "url": "https://github.com/ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell/releases/tag/3.5.5",
-    "publishedAt": "2026-11-29T08:30:24Z"
+    "name": "4.1.1",
+    "tagName": "4.1.1",
+    "url": "https://github.com/ALM4Dataverse/Rnwood.Dataverse.Data.PowerShell/releases/tag/4.1.1",
+    "publishedAt": "2026-12-16T09:57:30Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -50,8 +50,7 @@
   ],
   "languages": [
     "C#",
-    "PowerShell",
-    "JavaScript"
+    "PowerShell"
   ],
   "openedGoodFirstIssues": 0,
   "hasGoodFirstIssues": false,
@@ -60,6 +59,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 27,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

@@ -1,6 +1,6 @@
 {
   "createdAt": "2026-06-29T02:30:01Z",
-  "description": "Get started with code-first Power Platform development and ALM. This lab is an interactive showcase of tools and components.",
+  "description": "Learn to build a Power Platform solution with a coding agent, end to end, code-first and done properly, in one integrated toolchain.",
   "fullName": "TALXIS/lab",
   "repositoryId": 1283530048,
   "hasIssues": true,
@@ -17,7 +17,7 @@
     "type": "Organization",
     "url": "https://github.com/TALXIS"
   },
-  "updatedAt": "2026-11-19T18:31:13Z",
+  "updatedAt": "2026-12-10T13:08:24Z",
   "url": "https://github.com/TALXIS/lab",
   "codeOfConduct": null,
   "forkCount": 141,
@@ -35,9 +35,14 @@
   },
   "topics": [
     "alm",
-    "ci-cd",
     "dataverse",
-    "power-platform"
+    "power-platform",
+    "ai-agents",
+    "dynamics-365",
+    "low-code",
+    "powerapps",
+    "talxis",
+    "vibe-coding"
   ],
   "languages": [
     "PowerShell",
@@ -53,6 +58,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 10,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

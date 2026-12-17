@@ -4,7 +4,7 @@
   "fullName": "ilia-sokolov/OfficeAgent.NET",
   "repositoryId": 1241309851,
   "hasIssues": true,
-  "homepage": "https://www.nuget.org/packages/OfficeAgent.Mcp",
+  "homepage": "https://ilia-sokolov.github.io/OfficeAgent.NET/",
   "isArchived": false,
   "language": "C#",
   "license": {
@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "OfficeAgent.NET",
-  "openIssuesCount": 47,
+  "openIssuesCount": 22,
   "owner": {
     "id": "15196980",
     "is_bot": false,
@@ -21,28 +21,28 @@
     "type": "User",
     "url": "https://github.com/ilia-sokolov"
   },
-  "updatedAt": "2026-12-05T21:03:47Z",
+  "updatedAt": "2026-12-15T11:03:46Z",
   "url": "https://github.com/ilia-sokolov/OfficeAgent.NET",
   "codeOfConduct": {
     "key": "other",
     "name": "Other",
     "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/blob/main/CODE_OF_CONDUCT.md"
   },
-  "forkCount": 8,
+  "forkCount": 9,
   "fundingLinks": [],
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "OfficeAgent.NET 1.3.2",
-    "tagName": "v1.3.2",
-    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.3.2",
-    "publishedAt": "2026-11-26T08:03:38Z"
+    "name": "OfficeAgent.NET 1.4.1",
+    "tagName": "v1.4.1",
+    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.4.1",
+    "publishedAt": "2026-12-15T08:37:59Z"
   },
   "primaryLanguage": {
     "name": "C#"
   },
   "securityPolicyUrl": "https://github.com/ilia-sokolov/OfficeAgent.NET/security/policy",
-  "stargazerCount": 31,
+  "stargazerCount": 32,
   "watchers": {
     "totalCount": 0
   },
@@ -73,15 +73,18 @@
     "Python",
     "PowerShell",
     "Bicep",
-    "Dockerfile"
+    "Shell",
+    "HTML",
+    "Dockerfile",
+    "CSS"
   ],
-  "openedGoodFirstIssues": 10,
+  "openedGoodFirstIssues": 8,
   "hasGoodFirstIssues": true,
-  "openedHelpWantedIssues": 6,
+  "openedHelpWantedIssues": 4,
   "hasHelpWantedIssues": true,
-  "openedToContributionsIssues": 16,
-  "popularityScore": 31,
+  "openedToContributionsIssues": 12,
+  "popularityScore": 32,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

@@ -1,10 +1,10 @@
 {
-  "createdAt": "2025-07-31T08:43:55Z",
-  "description": "Provide your coding agent with tools and skills to make it build, deploy and troubleshoot Dataverse solutions.",
-  "fullName": "TALXIS/tools-cli",
-  "repositoryId": 1029571793,
+  "createdAt": "2023-08-14T17:24:20Z",
+  "description": "Turn a repository into a deployable Power Platform app with dotnet build: every component validated and versioned, locally and in CI.",
+  "fullName": "TALXIS/sdk",
+  "repositoryId": 678495273,
   "hasIssues": true,
-  "homepage": "",
+  "homepage": "https://www.nuget.org/packages?q=TALXIS.DevKit.Build.Dataverse.*",
   "isArchived": false,
   "language": "C#",
   "license": {
@@ -12,8 +12,8 @@
     "name": "MIT License",
     "url": "https://api.github.com/licenses/mit"
   },
-  "name": "tools-cli",
-  "openIssuesCount": 148,
+  "name": "sdk",
+  "openIssuesCount": 45,
   "owner": {
     "id": "72007852",
     "is_bot": false,
@@ -21,33 +21,35 @@
     "type": "Organization",
     "url": "https://github.com/TALXIS"
   },
-  "updatedAt": "2026-10-28T06:27:58Z",
-  "url": "https://github.com/TALXIS/tools-cli",
+  "updatedAt": "2026-12-10T13:05:01Z",
+  "url": "https://github.com/TALXIS/sdk",
   "codeOfConduct": null,
-  "forkCount": 10,
+  "forkCount": 6,
   "fundingLinks": [],
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
-    "name": "v1.24.0",
-    "tagName": "v1.24.0",
-    "url": "https://github.com/TALXIS/tools-cli/releases/tag/v1.24.0",
-    "publishedAt": "2026-11-18T09:54:36Z"
+    "name": "v1.11.2",
+    "tagName": "v1.11.2",
+    "url": "https://github.com/TALXIS/sdk/releases/tag/v1.11.2",
+    "publishedAt": "2026-11-16T11:00:59Z"
   },
   "primaryLanguage": {
     "name": "C#"
   },
   "securityPolicyUrl": null,
-  "stargazerCount": 20,
+  "stargazerCount": 11,
   "watchers": {
     "totalCount": 2
   },
   "topics": [
     "alm",
-    "cli",
+    "build-system",
+    "ci-cd",
+    "code-first",
     "dataverse",
-    "mcp",
-    "mcp-server",
+    "dotnet",
+    "msbuild",
     "power-platform"
   ],
   "languages": [
@@ -58,8 +60,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 22,
+  "popularityScore": 13,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }

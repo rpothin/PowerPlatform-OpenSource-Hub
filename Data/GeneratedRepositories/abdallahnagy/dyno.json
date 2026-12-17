@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "Dyno",
-  "openIssuesCount": 3,
+  "openIssuesCount": 10,
   "owner": {
     "id": "69394675",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "User",
     "url": "https://github.com/AbdallahNagy"
   },
-  "updatedAt": "2026-12-07T17:30:31Z",
+  "updatedAt": "2026-12-16T06:54:11Z",
   "url": "https://github.com/AbdallahNagy/Dyno",
   "codeOfConduct": null,
   "forkCount": 1,
@@ -29,18 +29,18 @@
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
-    "name": "2.1.1",
-    "tagName": "v2.1.1",
-    "url": "https://github.com/AbdallahNagy/Dyno/releases/tag/v2.1.1",
-    "publishedAt": "2026-11-30T10:49:44Z"
+    "name": "2.3.0",
+    "tagName": "v2.3.0",
+    "url": "https://github.com/AbdallahNagy/Dyno/releases/tag/v2.3.0",
+    "publishedAt": "2026-12-11T17:42:54Z"
   },
   "primaryLanguage": {
     "name": "TypeScript"
   },
   "securityPolicyUrl": null,
-  "stargazerCount": 11,
+  "stargazerCount": 13,
   "watchers": {
-    "totalCount": 1
+    "totalCount": 2
   },
   "topics": [
     "ai-agents",
@@ -59,16 +59,17 @@
     "JavaScript",
     "Astro",
     "CSS",
+    "HTML",
     "Shell",
-    "HTML"
+    "NSIS"
   ],
   "openedGoodFirstIssues": 0,
   "hasGoodFirstIssues": false,
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 12,
+  "popularityScore": 15,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-08T11:09:21.821Z",
-  "_workflowRunId": "48046867776"
+  "_generatedAt": "2026-12-16T11:08:55.548Z",
+  "_workflowRunId": "49782423536"
 }
