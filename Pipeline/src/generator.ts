@@ -65,6 +65,7 @@ export async function generateRepositoryDetails(options: GenerateOptions): Promi
 
     if (repositories.length >= criterion.searchLimit) {
       metrics.warnings.push(`The number of repositories found for topic '${criterion.topic}' reached the configured searchLimit of ${criterion.searchLimit}.`);
+      metrics.saturatedSearches.push({ topic: criterion.topic, searchLimit: criterion.searchLimit, returnedCount: repositories.length });
     }
 
     allSearchResults.push(...repositories);
@@ -176,6 +177,7 @@ function createMetrics(criteriaCount: number): PipelineMetrics {
   return {
     criteriaCount,
     searchRequests: 0,
+    saturatedSearches: [],
     searchResultsBeforeDedupe: 0,
     deduplicatedRepositories: 0,
     activeRepositories: 0,

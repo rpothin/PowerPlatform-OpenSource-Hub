@@ -1,10 +1,10 @@
-# TypeScript candidate pipeline
+# TypeScript production pipeline
 
-This standalone package is the retained Phase 2 TypeScript + Octokit pipeline for generating `Data/GitHubRepositoriesDetails.json`-shaped records.
+This TypeScript + Octokit package is the scheduled production pipeline for generating `Data/GitHubRepositoriesDetails.json`-shaped records. PowerShell remains available as a manual rollback fallback.
 
 ## Stack decision
 
-Phase 2 retains TypeScript + Octokit and removes the Rust comparison candidate from the final PR. The TypeScript implementation already provides the production-shaped detail hydration surface, Octokit retry/throttling, schema validation, dry-run/live modes, parity comparison tooling, tests, and manual shadow validation needed for the planned cutover. The Rust candidate was useful for comparison, but its live path remained primarily search-shaped and did not hydrate the full current PowerShell detail surface to the same production-parity level.
+TypeScript + Octokit provides detail hydration, retry/throttling, schema validation, dry-run/live modes, parity comparison tooling, and tests. The earlier Rust comparison candidate did not hydrate the full PowerShell detail surface to the same production-parity level.
 
 ## Setup and validation
 
@@ -98,6 +98,8 @@ Schema validation is performed with `ajv`. The array output validates against `G
 ## Production workflow cutover
 
 The `1-update-github-repositories-details` workflow now runs this TypeScript pipeline by default for scheduled and manual production generation. It writes `Data\GeneratedRepositories`, compares the generated layer with the previous generated-layer baseline so curated exclusions do not distort the count guard, merges existing PR-owned overlays from `Data\CuratedRepositories` into the configured frontend artifact, and stages only the generated directory plus the merged artifact. It validates generated records, overlays, sentinel exclusions, and the final schema before committing. Downstream README/site workflows dispatch only when the merged frontend artifact changes. Manual `workflow_dispatch` runs can select `pipeline: powershell` as a rollback fallback during the stabilization window; the PowerShell scripts remain in place.
+
+The workflow summary lists searches that returned at least their configured limit, with the topic, limit, and returned count. Saturation is advisory: relevant repositories may be missing even when the repository-count guard passes.
 
 > ℹ️ The PowerShell fallback updates only the committed merged artifact at `Data\GitHubRepositoriesDetails.json`. It does **not** regenerate or stage `Data\GeneratedRepositories`, so the generated layer remains stale relative to the merged artifact after a fallback run. That is expected: the next TypeScript production run re-generates `Data\GeneratedRepositories` and uses the previous TypeScript-generated directory as its baseline for the 15% delta guard. The merged artifact committed by the PowerShell fallback is therefore not output from the TypeScript `merge` command. If maintainers ever need to clear `Data\GeneratedRepositories` for a clean restart, do it manually in a reviewed PR.
 
