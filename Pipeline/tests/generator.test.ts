@@ -161,6 +161,7 @@ describe("generateRepositoryDetails", () => {
     expect(result.metrics).toMatchObject({
       criteriaCount: 2,
       searchRequests: 2,
+      saturatedSearches: [{ topic: "powerplatform", searchLimit: 3, returnedCount: 3 }],
       searchResultsBeforeDedupe: 5,
       deduplicatedRepositories: 4,
       activeRepositories: 2,
@@ -172,9 +173,10 @@ describe("generateRepositoryDetails", () => {
     });
 
     const output = JSON.parse(await readFile(outputPath, "utf8")) as unknown[];
-    const metrics = JSON.parse(await readFile(metricsPath, "utf8")) as { generatedRecords: number };
+    const metrics = JSON.parse(await readFile(metricsPath, "utf8")) as { generatedRecords: number; saturatedSearches: unknown[] };
     expect(output).toHaveLength(2);
     expect(metrics.generatedRecords).toBe(2);
+    expect(metrics.saturatedSearches).toEqual([{ topic: "powerplatform", searchLimit: 3, returnedCount: 3 }]);
   });
 
   it("filters repositories by popularity: keeps if stargazerCount >= 10 OR watchers.totalCount >= 10", async () => {

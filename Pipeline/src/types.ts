@@ -210,6 +210,7 @@ export function isMissingAliasError(error: unknown): error is MissingAliasError 
 export interface PipelineMetrics {
   criteriaCount: number;
   searchRequests: number;
+  saturatedSearches: Array<{ topic: string; searchLimit: number; returnedCount: number }>;
   searchResultsBeforeDedupe: number;
   deduplicatedRepositories: number;
   activeRepositories: number;
