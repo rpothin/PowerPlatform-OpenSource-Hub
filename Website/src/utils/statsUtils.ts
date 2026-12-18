@@ -16,7 +16,28 @@ export interface ContributionOpportunities {
 
 export interface MomentumResult {
   delta: number;
+  matchedCount: number;
+  addedCount: number;
+  removedCount: number;
   snapshotTakenAt: string | null;
+}
+
+const MAX_SNAPSHOT_AGE_MS = 8 * 24 * 60 * 60 * 1000;
+const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
+
+export function parseSnapshotTimestamp(value: string | null): number | null {
+  if (!value || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(value)) return null;
+  const timestamp = Date.parse(value.replace(/(\.\d{3})\d+/, '$1').replace(/z$/, 'Z'));
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+export function getSnapshotStatus(snapshotTakenAt: string | null, now: Date): 'fresh' | 'stale' | 'unavailable' {
+  const timestamp = parseSnapshotTimestamp(snapshotTakenAt);
+  const nowTime = now.getTime();
+  if (timestamp === null || !Number.isFinite(nowTime) || timestamp > nowTime + FUTURE_TOLERANCE_MS) {
+    return 'unavailable';
+  }
+  return nowTime - timestamp > MAX_SNAPSHOT_AGE_MS ? 'stale' : 'fresh';
 }
 
 export function computeTotalRepos(data: Repository[]): number {
@@ -47,12 +68,21 @@ export function computeMomentum(
   metadata: SnapshotMetadata | null,
 ): MomentumResult {
   const snapshotMap = new Map(snapshot.map(s => [s.fullName, s.popularityScore]));
-  const delta = data.reduce((sum, r) => {
-    const base = snapshotMap.get(r.fullName) ?? 0;
-    return sum + (r.popularityScore - base);
-  }, 0);
+  const currentNames = new Set(data.map(r => r.fullName));
+  let delta = 0;
+  let matchedCount = 0;
+  for (const repo of data) {
+    const base = snapshotMap.get(repo.fullName);
+    if (base !== undefined) {
+      delta += repo.popularityScore - base;
+      matchedCount++;
+    }
+  }
   return {
     delta,
+    matchedCount,
+    addedCount: data.length - matchedCount,
+    removedCount: snapshot.filter(s => !currentNames.has(s.fullName)).length,
     snapshotTakenAt: metadata?._snapshotTakenAt ?? null,
   };
 }
