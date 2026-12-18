@@ -31,6 +31,16 @@ test("daily data refresh has separate stable branches for eligible and manual ca
   assert.doesNotMatch(dataWorkflow, /An automated repository-details pull request is already open; skipping/);
 });
 
+test("TypeScript refresh summarizes saturation before applying production guards", () => {
+  const summaryStep = dataWorkflow.match(/      - name: Summarize saturated repository searches\r?\n([\s\S]*?)(?=\r?\n      - name:)/)?.[1];
+  assert.ok(summaryStep);
+  assert.match(summaryStep, /if: \$\{\{ env\.PIPELINE == 'typescript' \}\}/);
+  assert.match(summaryStep, /fs\.appendFileSync\(process\.env\.GITHUB_STEP_SUMMARY, summarizeSearchSaturation\(metrics\.saturatedSearches\)\)/);
+  assert.match(summaryStep, /if ! node[\s\S]*?::warning::/);
+  assert.ok(dataWorkflow.indexOf("Generate repository details with TypeScript pipeline") < dataWorkflow.indexOf("Summarize saturated repository searches"));
+  assert.ok(dataWorkflow.indexOf("Summarize saturated repository searches") < dataWorkflow.indexOf("Guard TypeScript repository-count delta"));
+});
+
 test("scheduled refresh PR validation rechecks paths and repository-count delta", () => {
   assert.match(validationWorkflow, /github\.head_ref == 'automation\/update-github-repositories-details'/);
   assert.match(validationWorkflow, /Validate scheduled refresh path allowlist[\s\S]*?PULL_REQUEST_HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}[\s\S]*?refresh-pr-policy\.mjs validate-paths/);

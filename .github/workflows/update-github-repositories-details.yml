@@ -217,6 +217,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.PAT_ACCESS_PUBLIC_GITHUB_REPOSITORIES }}
 
+      - name: Summarize saturated repository searches
+        if: ${{ env.PIPELINE == 'typescript' }}
+        run: |
+          if ! node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { summarizeSearchSaturation } from './Scripts/summarize-search-saturation.mjs';
+
+          const metrics = JSON.parse(fs.readFileSync(process.env.TYPESCRIPT_METRICS_PATH, 'utf8'));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summarizeSearchSaturation(metrics.saturatedSearches));
+          NODE
+          then
+            echo "::warning::Could not write the advisory saturated-search summary; production guards will still run."
+          fi
+        shell: bash
+
       - name: Guard TypeScript repository-count delta
         if: ${{ env.PIPELINE == 'typescript' }}
         run: |
