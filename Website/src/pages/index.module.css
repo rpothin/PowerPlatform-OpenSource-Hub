@@ -124,6 +124,12 @@
   line-height: 1.35;
 }
 
+.statDetail {
+  font-size: 0.75rem;
+  color: var(--ds-ink-secondary);
+  line-height: 1.4;
+}
+
 /* ===== Section titles ===== */
 .sectionTitle {
   font-size: clamp(1.4rem, 3vw, 2rem);

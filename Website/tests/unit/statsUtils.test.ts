@@ -4,6 +4,7 @@ import {
   computeContributionOpportunities,
   computeTotalStars,
   computeMomentum,
+  getSnapshotStatus,
   type SnapshotEntry,
   type SnapshotMetadata,
 } from '../../src/utils/statsUtils';
@@ -186,11 +187,11 @@ describe('computeMomentum', () => {
     expect(result.delta).toBe(-20);
   });
 
-  it('treats repos missing from snapshot as baseline 0', () => {
+  it('counts added and removed repos separately without including their scores', () => {
     const repos = [makeRepo({ fullName: 'new/repo', popularityScore: 200 })];
-    const snapshot: SnapshotEntry[] = [];
+    const snapshot: SnapshotEntry[] = [{ fullName: 'old/repo', popularityScore: 500 }];
     const result = computeMomentum(repos, snapshot, metadata);
-    expect(result.delta).toBe(200);
+    expect(result).toMatchObject({ delta: 0, matchedCount: 0, addedCount: 1, removedCount: 1 });
   });
 
   it('sums delta across multiple repos', () => {
@@ -202,14 +203,42 @@ describe('computeMomentum', () => {
     const snapshot: SnapshotEntry[] = [
       { fullName: 'a/r', popularityScore: 100 }, // +50
       { fullName: 'b/r', popularityScore: 100 }, // -10
-      // new/r missing → baseline 0, +50
+      { fullName: 'old/r', popularityScore: 900 },
     ];
     const result = computeMomentum(repos, snapshot, metadata);
-    expect(result.delta).toBe(90);
+    expect(result).toMatchObject({ delta: 40, matchedCount: 2, addedCount: 1, removedCount: 1 });
   });
 
-  it('returns delta=0 for empty data array', () => {
+  it('counts a zero baseline as matched', () => {
+    const result = computeMomentum([makeRepo({ fullName: 'a/r', popularityScore: 5 })],
+      [{ fullName: 'a/r', popularityScore: 0 }], metadata);
+    expect(result).toMatchObject({ delta: 5, matchedCount: 1, addedCount: 0, removedCount: 0 });
+  });
+
+  it('counts all snapshot entries as removed for empty data', () => {
     const result = computeMomentum([], [{ fullName: 'a/r', popularityScore: 100 }], metadata);
-    expect(result.delta).toBe(0);
+    expect(result).toMatchObject({ delta: 0, matchedCount: 0, addedCount: 0, removedCount: 1 });
+  });
+});
+
+describe('getSnapshotStatus', () => {
+  const now = new Date('2026-04-29T00:00:00Z');
+
+  it('accepts fresh snapshots and the exact eight-day boundary', () => {
+    expect(getSnapshotStatus('2026-04-28T00:00:00Z', now)).toBe('fresh');
+    expect(getSnapshotStatus('2026-04-21T00:00:00Z', now)).toBe('fresh');
+    expect(getSnapshotStatus('2026-04-28T00:00:00.7860227z', now)).toBe('fresh');
+  });
+
+  it('marks a snapshot older than eight days stale', () => {
+    expect(getSnapshotStatus('2026-04-20T23:59:59.999Z', now)).toBe('stale');
+  });
+
+  it('rejects missing, invalid, timezone-less, and excessively future timestamps', () => {
+    expect(getSnapshotStatus(null, now)).toBe('unavailable');
+    expect(getSnapshotStatus('invalid', now)).toBe('unavailable');
+    expect(getSnapshotStatus('2026-04-28T00:00:00', now)).toBe('unavailable');
+    expect(getSnapshotStatus('2026-04-29T00:05:00.001Z', now)).toBe('unavailable');
+    expect(getSnapshotStatus('2026-04-29T00:05:00Z', now)).toBe('fresh');
   });
 });

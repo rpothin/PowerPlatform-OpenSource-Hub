@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useHistory } from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -15,6 +15,7 @@ import {
   computeTotalStars,
   computeMomentum,
 } from '../utils/statsUtils';
+import { getMomentumPresentation } from '../utils/momentumPresentation';
 import styles from './index.module.css';
 import repoData from '../../../Data/GitHubRepositoriesDetails.json';
 import snapshotData from '../../../Data/GitHubRepositoriesPopularityScoresSnapshot.json';
@@ -48,14 +49,16 @@ interface StatCardProps {
   emoji: string;
   value: string;
   label: string;
+  detail?: string;
 }
 
-function StatCard({ emoji, value, label }: StatCardProps): React.JSX.Element {
+function StatCard({ emoji, value, label, detail }: StatCardProps): React.JSX.Element {
   return (
     <div className={styles.statCard}>
       <div className={styles.statIcon}>{emoji}</div>
       <div className={styles.statValue}>{value}</div>
       <div className={styles.statLabel}>{label}</div>
+      {detail && <div className={styles.statDetail}>{detail}</div>}
     </div>
   );
 }
@@ -83,6 +86,16 @@ function PersonaCard({ emoji, title, description, variant, actionLabel, actionHr
 export default function LandingPage(): React.JSX.Element {
   const history = useHistory();
   const galleryUrl = useBaseUrl('/gallery');
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    const updateTime = () => setNow(new Date());
+    updateTime();
+    const timer = window.setInterval(updateTime, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const momentumPresentation = getMomentumPresentation(momentum, now);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -177,11 +190,10 @@ export default function LandingPage(): React.JSX.Element {
               value={numberFormatter.format(totalStars)}
               label="Stars Across the Ecosystem"
             />
-            {momentum.snapshotTakenAt && (
+            {momentumPresentation && (
               <StatCard
                 emoji="📈"
-                value={`${momentum.delta >= 0 ? '+' : ''}${numberFormatter.format(momentum.delta)}`}
-                label="Stars+Watchers Since Last Snapshot"
+                {...momentumPresentation}
               />
             )}
           </div>
