@@ -30,7 +30,7 @@
   },
   "forkCount": 16,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
     "name": "Consumption Central installer 0.2.1",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "TypeScript"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 37,
   "watchers": {
     "totalCount": 3
@@ -78,6 +78,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 40,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-20T11:07:33.302Z",
-  "_workflowRunId": "50617127876"
+  "_generatedAt": "2026-12-21T11:08:30.940Z",
+  "_workflowRunId": "50787088106"
 }
