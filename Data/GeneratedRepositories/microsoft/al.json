@@ -30,13 +30,13 @@
   },
   "forkCount": 293,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "PowerShell"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/AL/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 891,
   "watchers": {
     "totalCount": 157
@@ -60,6 +60,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 1048,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-20T11:07:33.302Z",
-  "_workflowRunId": "50617127876"
+  "_generatedAt": "2026-12-21T11:08:30.940Z",
+  "_workflowRunId": "50787088106"
 }
