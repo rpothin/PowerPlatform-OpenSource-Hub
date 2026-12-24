@@ -29,10 +29,10 @@
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
-    "name": "v2026.4.0",
-    "tagName": "v2026.4.0",
-    "url": "https://github.com/Docentric/docentric-e-invoice-validator/releases/tag/v2026.4.0",
-    "publishedAt": "2026-10-18T20:42:03Z"
+    "name": "v2026.5.0",
+    "tagName": "v2026.5.0",
+    "url": "https://github.com/Docentric/docentric-e-invoice-validator/releases/tag/v2026.5.0",
+    "publishedAt": "2026-12-22T13:56:06Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -63,9 +63,10 @@
     "C#",
     "TypeScript",
     "Python",
+    "Gherkin",
     "PowerShell",
-    "Shell",
     "JavaScript",
+    "Shell",
     "CSS",
     "Dockerfile",
     "Batchfile",
@@ -79,6 +80,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 15,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-21T11:08:30.940Z",
-  "_workflowRunId": "50787088106"
+  "_generatedAt": "2026-12-23T11:08:38.083Z",
+  "_workflowRunId": "51317120690"
 }

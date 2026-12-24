@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "SSD365VSAddIn",
-  "openIssuesCount": 10,
+  "openIssuesCount": 9,
   "owner": {
     "id": "2977255",
     "is_bot": false,
@@ -38,10 +38,10 @@
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
-    "name": "Update for VS2022.1",
-    "tagName": "v10.0.40.2",
-    "url": "https://github.com/shashisadasivan/SSD365VSAddIn/releases/tag/v10.0.40.2",
-    "publishedAt": "2024-12-20T03:57:20Z"
+    "name": "Visual Studio 2026 (UDE) Support",
+    "tagName": "v10.0.48.0-VS2026-UDE",
+    "url": "https://github.com/shashisadasivan/SSD365VSAddIn/releases/tag/v10.0.48.0-VS2026-UDE",
+    "publishedAt": "2026-12-23T03:02:04Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -69,6 +69,6 @@
   "openedToContributionsIssues": 4,
   "popularityScore": 60,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-21T11:08:30.940Z",
-  "_workflowRunId": "50787088106"
+  "_generatedAt": "2026-12-23T11:08:38.083Z",
+  "_workflowRunId": "51317120690"
 }
