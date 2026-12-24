@@ -28,9 +28,9 @@
     "name": "Other",
     "url": "https://github.com/microsoft/.github/blob/main/CODE_OF_CONDUCT.md"
   },
-  "forkCount": 389,
+  "forkCount": 390,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "D365BC Troubleshooting Guides (TSG)",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "AL"
   },
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/BCTech/security/policy",
   "stargazerCount": 750,
   "watchers": {
     "totalCount": 120
@@ -64,6 +64,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 870,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-21T11:08:30.940Z",
-  "_workflowRunId": "50787088106"
+  "_generatedAt": "2026-12-23T11:08:38.083Z",
+  "_workflowRunId": "51317120690"
 }
