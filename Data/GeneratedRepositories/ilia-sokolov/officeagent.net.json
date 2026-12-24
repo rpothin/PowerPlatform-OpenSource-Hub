@@ -1,6 +1,6 @@
 {
   "createdAt": "2026-05-17T08:09:16Z",
-  "description": "Structured Word, PowerPoint, and Excel automation for .NET and coding agents, with validated plans, MCP, tracked changes, and SharePoint",
+  "description": "Edit Office documents where they live. Built for AI agents. Open-source .NET library and MCP server for Word, PowerPoint and Excel, with tracked changes, Excel formula calculation and optional .NET page rendering. Connect SharePoint, Google Drive or iManage Work.",
   "fullName": "ilia-sokolov/OfficeAgent.NET",
   "repositoryId": 1241309851,
   "hasIssues": true,
@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "OfficeAgent.NET",
-  "openIssuesCount": 25,
+  "openIssuesCount": 18,
   "owner": {
     "id": "15196980",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "User",
     "url": "https://github.com/ilia-sokolov"
   },
-  "updatedAt": "2026-12-15T11:03:46Z",
+  "updatedAt": "2026-12-23T22:22:58Z",
   "url": "https://github.com/ilia-sokolov/OfficeAgent.NET",
   "codeOfConduct": {
     "key": "other",
@@ -33,10 +33,10 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "OfficeAgent.NET 1.4.1",
-    "tagName": "v1.4.1",
-    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.4.1",
-    "publishedAt": "2026-12-15T08:37:59Z"
+    "name": "OfficeAgent.NET 1.5.0",
+    "tagName": "v1.5.0",
+    "url": "https://github.com/ilia-sokolov/OfficeAgent.NET/releases/tag/v1.5.0",
+    "publishedAt": "2026-12-24T07:18:08Z"
   },
   "primaryLanguage": {
     "name": "C#"
@@ -72,19 +72,19 @@
     "C#",
     "Python",
     "PowerShell",
+    "HTML",
     "Bicep",
     "Shell",
-    "HTML",
     "Dockerfile",
     "CSS"
   ],
-  "openedGoodFirstIssues": 8,
+  "openedGoodFirstIssues": 7,
   "hasGoodFirstIssues": true,
   "openedHelpWantedIssues": 4,
   "hasHelpWantedIssues": true,
-  "openedToContributionsIssues": 12,
+  "openedToContributionsIssues": 11,
   "popularityScore": 32,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-23T11:08:38.083Z",
-  "_workflowRunId": "51317120690"
+  "_generatedAt": "2026-12-24T11:08:30.129Z",
+  "_workflowRunId": "51572149648"
 }
