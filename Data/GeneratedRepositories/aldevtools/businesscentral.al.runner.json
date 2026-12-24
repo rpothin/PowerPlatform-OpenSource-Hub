@@ -13,7 +13,7 @@
     "url": ""
   },
   "name": "BusinessCentral.AL.Runner",
-  "openIssuesCount": 963,
+  "openIssuesCount": 1151,
   "owner": {
     "id": "326818346",
     "is_bot": false,
@@ -21,14 +21,14 @@
     "type": "Organization",
     "url": "https://github.com/aldevtools"
   },
-  "updatedAt": "2026-12-17T12:59:35Z",
+  "updatedAt": "2026-12-24T07:53:02Z",
   "url": "https://github.com/aldevtools/BusinessCentral.AL.Runner",
   "codeOfConduct": {
     "key": "other",
     "name": "Other",
     "url": "https://github.com/aldevtools/BusinessCentral.AL.Runner/blob/main/CODE_OF_CONDUCT.md"
   },
-  "forkCount": 26,
+  "forkCount": 28,
   "fundingLinks": [
     {
       "platform": "BUY_ME_A_COFFEE",
@@ -38,16 +38,16 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "al-runner 3.0.0-alpha.17",
-    "tagName": "v3.0.0-alpha.17",
-    "url": "https://github.com/aldevtools/BusinessCentral.AL.Runner/releases/tag/v3.0.0-alpha.17",
-    "publishedAt": "2026-12-03T21:36:53Z"
+    "name": "al-runner 3.0.0-alpha.18",
+    "tagName": "v3.0.0-alpha.18",
+    "url": "https://github.com/aldevtools/BusinessCentral.AL.Runner/releases/tag/v3.0.0-alpha.18",
+    "publishedAt": "2026-12-23T13:55:48Z"
   },
   "primaryLanguage": {
     "name": "Rust"
   },
   "securityPolicyUrl": "https://github.com/aldevtools/BusinessCentral.AL.Runner/security/policy",
-  "stargazerCount": 60,
+  "stargazerCount": 61,
   "watchers": {
     "totalCount": 0
   },
@@ -65,12 +65,13 @@
     "test-runner",
     "testing",
     "unit-testing",
-    "bcdev"
+    "bcdev",
+    "bcopensource"
   ],
   "languages": [
     "Rust",
-    "Python",
     "AL",
+    "Python",
     "Shell",
     "C#",
     "Perl",
@@ -81,8 +82,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 60,
+  "popularityScore": 61,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-23T11:08:38.083Z",
-  "_workflowRunId": "51317120690"
+  "_generatedAt": "2026-12-24T11:08:30.129Z",
+  "_workflowRunId": "51572149648"
 }
