@@ -15,6 +15,8 @@ npm run typecheck
 npm test
 ```
 
+The isolated local Supabase synchronization experiment is documented in [`supabase/README.md`](../supabase/README.md). It is evaluation-only and is not part of the production scheduled pipeline.
+
 ## Curated repository overlays
 
 Phase 3 separates machine-generated repository facts from human-owned curation:

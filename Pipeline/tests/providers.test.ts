@@ -592,4 +592,41 @@ describe("OctokitRepositoryProvider.searchRepositories", () => {
 
     expect(capturedQueries[0]).toBe("topic:dataverse is:public");
   });
+
+  it("paginates until the requested search limit is reached", async () => {
+    const pages: number[] = [];
+    const pageSizes: number[] = [];
+    const client = {
+      rest: {
+        search: {
+          repos(parameters: Record<string, string | number>) {
+            const page = parameters.page as number;
+            pages.push(page);
+            pageSizes.push(parameters.per_page as number);
+            const items = page === 1
+              ? Array.from({ length: 100 }, (_, index) => ({
+                full_name: `owner/repository-${index}`,
+                name: `repository-${index}`,
+                id: index
+              }))
+              : [{ full_name: "owner/repository-100", name: "repository-100", id: 100 }];
+            return Promise.resolve({ data: { items } });
+          },
+          issuesAndPullRequests: () => Promise.resolve({ data: { total_count: 0 } })
+        },
+        repos: {} as GitHubClient["rest"]["repos"]
+      } as GitHubClient["rest"],
+      request<T>(): Promise<{ data: T }> {
+        return Promise.resolve({ data: {} as T });
+      }
+    } as GitHubClient;
+    const provider = new OctokitRepositoryProvider(client);
+
+    const results = await provider.searchRepositories({ topic: "powerplatform", searchLimit: 101 });
+
+    expect(pages).toEqual([1, 2]);
+    expect(pageSizes).toEqual([100, 1]);
+    expect(results).toHaveLength(101);
+    expect(results[100]?.fullName).toBe("owner/repository-100");
+  });
 });

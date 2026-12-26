@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "@octokit/plugin-retry": "npm:@octokit/plugin-retry@8.1.1",
+    "@octokit/plugin-throttling": "npm:@octokit/plugin-throttling@11.0.5",
+    "@octokit/rest": "npm:@octokit/rest@22.0.1",
+    "ajv/dist/2020.js": "npm:ajv@8.17.1/dist/2020.js"
+  }
+}

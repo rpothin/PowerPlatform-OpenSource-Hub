@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { Ajv2020, type AnySchema } from "ajv/dist/2020.js";
+import { createSchemaValidatorFromSchemas } from "../src/schema-validation.js";
 
 const packageRoot = process.cwd();
 const repositoryRoot = path.resolve(packageRoot, "..");
@@ -181,6 +182,21 @@ describe("repository schemas", () => {
 
     expect(validate(generatedRecord())).toBe(true);
     expect(validate(withoutRepositoryId)).toBe(false);
+  });
+
+  it("uses the shared schema validator for Edge candidates before promotion", async () => {
+    const validate = createSchemaValidatorFromSchemas(
+      loadSchema("GitHubRepositoriesDetails.schema.json"),
+      loadSchema("GitHubRepositoryDefinitions.schema.json"),
+      "fixture schema"
+    );
+    const candidateRecords = (await listJsonFiles(generatedRoot)).map((filePath) => loadJson<unknown>(filePath));
+
+    expect(candidateRecords.length).toBeGreaterThan(0);
+    expect(() => validate(candidateRecords, "Generated data")).not.toThrow();
+    expect(() => validate([{ fullName: "owner/repo" }], "Generated data")).toThrow(
+      "Generated data does not match schema 'fixture schema'"
+    );
   });
 
   it("allows curated overlay fields and rejects generated-field overrides", () => {

@@ -6,9 +6,10 @@ import type { GitHubClient } from "./providers.js";
 
 const PipelineOctokit = Octokit.plugin(retry, throttling);
 
-export function createGitHubClient(authToken: string): GitHubClient {
+export function createGitHubClient(authToken: string, baseUrl?: string): GitHubClient {
   return new PipelineOctokit({
     auth: authToken,
+    ...(baseUrl === undefined ? {} : { baseUrl }),
     request: {
       retries: 2
     },
