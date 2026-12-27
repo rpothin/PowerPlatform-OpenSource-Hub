@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/agpl-3.0"
   },
   "name": "paqvilo",
-  "openIssuesCount": 17,
+  "openIssuesCount": 6,
   "owner": {
     "id": "1761348",
     "is_bot": false,
@@ -29,10 +29,10 @@
   "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
-    "name": "v0.9.9",
-    "tagName": "v0.9.9",
-    "url": "https://github.com/maksii/paqvilo/releases/tag/v0.9.9",
-    "publishedAt": "2026-12-06T22:33:25Z"
+    "name": "v1.0.0",
+    "tagName": "v1.0.0",
+    "url": "https://github.com/maksii/paqvilo/releases/tag/v1.0.0",
+    "publishedAt": "2026-12-26T18:50:12Z"
   },
   "primaryLanguage": {
     "name": "JavaScript"
@@ -53,9 +53,10 @@
   ],
   "languages": [
     "JavaScript",
-    "CSS",
     "C#",
+    "CSS",
     "HTML",
+    "TypeScript",
     "Python",
     "Dockerfile",
     "Shell"
@@ -67,6 +68,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 13,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-26T11:07:33.649Z",
-  "_workflowRunId": "51938879863"
+  "_generatedAt": "2026-12-27T11:08:05.491Z",
+  "_workflowRunId": "52099330170"
 }
