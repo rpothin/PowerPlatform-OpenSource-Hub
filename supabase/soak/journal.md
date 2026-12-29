@@ -110,3 +110,21 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - Inferred: Edge hydration batch 15 took 111 s in runs 1 and 1v and 9 s in 1d, consistent with a REST fallback waiting on the search rate limit.
   - Unknown: the GraphQL error that triggers the fallback; the new log line will capture it if it recurs.
 - **Fix applied after run 1d:** the REST fallback now reads `securityPolicyUrl` with a single-repository GraphQL query; a failed query is a detail failure. Checked live with the batch query forced to fail (not a soak run).
+
+### Run 1v2 — 2026-12-28 22:49 -05:00 — pass
+
+- **Scheduled slot:** unscheduled
+- **Run IDs:** edge `0f3a8d71-0db7-4206-b3c9-ad832487711f`, external `82c622e2-d3c3-4959-a13c-5780477e3d1b`
+- **Edge (Cron → pg_net):** succeeded, 240 records, 337 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 240 records, 175 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×49
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4889, search 30, graphql 4981 → core 4888, search 30, graphql 4954
+- **Anomalies and causes:**
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Fallback logging:** no `graphql_rest_fallback` events observed in either worker.
+- **Sync health:**
+  - edge: 3/4 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 372 s, trend 240 → 240 → 240
+  - external: 4/4 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 158 s, trend 240 → 240 → 240 → 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
