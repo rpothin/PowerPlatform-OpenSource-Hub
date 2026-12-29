@@ -61,7 +61,11 @@ function makeClient(responses: Array<Record<string, unknown>>): GitHubClient {
   };
 }
 
-function makeRestFallbackClient(options: { graphqlError?: Error; restRepoError?: Error } = {}): {
+const POLICY_URL = "https://github.com/owner/a/security/policy";
+
+function makeRestFallbackClient(
+  options: { graphqlError?: Error; restRepoError?: Error; securityPolicyError?: Error } = {}
+): {
   client: GitHubClient;
   repoGetCalls: string[];
 } {
@@ -99,9 +103,15 @@ function makeRestFallbackClient(options: { graphqlError?: Error; restRepoError?:
           issuesAndPullRequests: () => Promise.resolve({ data: { total_count: 0 } })
         }
       } as GitHubClient["rest"],
-      request<T>(route: string): Promise<{ data: T }> {
+      request<T>(route: string, params: Record<string, unknown>): Promise<{ data: T }> {
         if (route === "POST /graphql") {
-          return Promise.reject(graphqlError);
+          if (!String(params.query).startsWith("query SecurityPolicy")) {
+            return Promise.reject(graphqlError);
+          }
+          if (options.securityPolicyError !== undefined) {
+            return Promise.reject(options.securityPolicyError);
+          }
+          return Promise.resolve({ data: { data: { repository: { securityPolicyUrl: POLICY_URL } } } as T });
         }
 
         return Promise.resolve({ data: {} as T });
@@ -406,7 +416,10 @@ describe("OctokitRepositoryProvider.batchGetRepositoryDetails", () => {
           issuesAndPullRequests: () => Promise.resolve({ data: { total_count: 0 } })
         }
       } as unknown as GitHubClient["rest"],
-      request<T>(route: string): Promise<{ data: T }> {
+      request<T>(route: string, params: Record<string, unknown>): Promise<{ data: T }> {
+        if (route === "POST /graphql" && String(params.query).startsWith("query SecurityPolicy")) {
+          return Promise.resolve({ data: { data: { repository: { securityPolicyUrl: null } } } as T });
+        }
         if (route === "POST /graphql") {
           return Promise.resolve({
             data: { data: { rateLimit: RATE_LIMIT_OK, repo0: null }, errors: [] } as T
@@ -442,8 +455,19 @@ describe("OctokitRepositoryProvider.batchGetRepositoryDetails", () => {
       if (!(details instanceof Error) && details !== undefined) {
         expect(details.topics).toEqual(["powerplatform"]);
         expect(details.languages).toEqual(["TypeScript"]);
+        expect(details.securityPolicyUrl).toBe(POLICY_URL);
+        expect(details.isSecurityPolicyEnabled).toBe(true);
       }
     }
+  });
+
+  it("reports a detail failure, not a missing policy, when the fallback security policy query fails", async () => {
+    const { client } = makeRestFallbackClient({ securityPolicyError: new Error("Bad Gateway") });
+
+    const provider = new OctokitRepositoryProvider(client);
+    const results = await provider.batchGetRepositoryDetails([repo("owner/a")]);
+
+    expect(results.get("owner/a")).toBeInstanceOf(Error);
   });
 
   it("records the REST fallback error when the entire GraphQL batch fails", async () => {
@@ -487,7 +511,10 @@ describe("OctokitRepositoryProvider.batchGetRepositoryDetails", () => {
           issuesAndPullRequests: () => Promise.resolve({ data: { total_count: 0 } })
         }
       } as unknown as GitHubClient["rest"],
-      request<T>(route: string): Promise<{ data: T }> {
+      request<T>(route: string, params: Record<string, unknown>): Promise<{ data: T }> {
+        if (route === "POST /graphql" && String(params.query).startsWith("query SecurityPolicy")) {
+          return Promise.resolve({ data: { data: { repository: { securityPolicyUrl: null } } } as T });
+        }
         if (route === "POST /graphql") {
           // no repo0 key at all — simulates a silent empty response
           return Promise.resolve({ data: { data: { rateLimit: RATE_LIMIT_OK }, errors: [] } as T });

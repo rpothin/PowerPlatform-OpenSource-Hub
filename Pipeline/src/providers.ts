@@ -54,7 +54,6 @@ interface GitHubCodeOfConductResponse {
 interface GitHubCommunityProfileResponse {
   files?: {
     code_of_conduct?: { html_url?: string; name?: string; key?: string } | null;
-    security_policy?: { html_url?: string } | null;
   };
 }
 
@@ -203,18 +202,18 @@ export class OctokitRepositoryProvider implements CandidateProvider {
     const [owner, repo] = splitRepositoryFullName(repositoryFullName);
     const repositoryResponse = await this.client.rest.repos.get({ owner, repo });
 
-    const [topics, languages, latestRelease, codeOfConduct, communityProfile] = await Promise.all([
+    const [topics, languages, latestRelease, codeOfConduct, communityProfile, securityPolicyUrl] = await Promise.all([
       this.client.rest.repos.getAllTopics({ owner, repo }).then((response) => response.data.names),
       this.client.rest.repos.listLanguages({ owner, repo }).then((response) => Object.keys(response.data)),
       this.getOptional(() => this.client.rest.repos.getLatestRelease({ owner, repo })),
       this.getOptional(() => this.client.request<GitHubCodeOfConductResponse>("GET /repos/{owner}/{repo}/community/code_of_conduct", { owner, repo })),
-      this.getOptional(() => this.client.request<GitHubCommunityProfileResponse>("GET /repos/{owner}/{repo}/community/profile", { owner, repo }))
+      this.getOptional(() => this.client.request<GitHubCommunityProfileResponse>("GET /repos/{owner}/{repo}/community/profile", { owner, repo })),
+      this.getSecurityPolicyUrl(owner, repo)
     ]);
 
     const hasIssuesEnabled = repositoryResponse.data.has_issues ?? searchRepository.hasIssues;
     const goodFirstIssues = hasIssuesEnabled ? await this.countOpenIssuesByLabel(repositoryFullName, "good first issue") : 0;
     const helpWantedIssues = hasIssuesEnabled ? await this.countOpenIssuesByLabel(repositoryFullName, "help wanted") : 0;
-    const securityPolicyUrl = communityProfile?.files?.security_policy?.html_url ?? null;
 
     return {
       codeOfConduct: mapCodeOfConduct(codeOfConduct, communityProfile),
@@ -437,6 +436,24 @@ export class OctokitRepositoryProvider implements CandidateProvider {
       openedHelpWantedIssues,
       hasHelpWantedIssues: openedHelpWantedIssues > 0
     };
+  }
+
+  // REST exposes no security policy, so the fallback asks GraphQL for this one field. Failing here is
+  // deliberate: reporting "no policy" for an unknown value would silently corrupt the record.
+  private async getSecurityPolicyUrl(owner: string, name: string): Promise<string | null> {
+    const response = await this.client.request<GraphQLBatchResponse>("POST /graphql", {
+      query: "query SecurityPolicy($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { securityPolicyUrl } }",
+      variables: { owner, name }
+    });
+    const repository = response.data.data?.["repository"] as { securityPolicyUrl: string | null } | null | undefined;
+    const errors = response.data.errors ?? [];
+
+    if (errors.length > 0 || !repository) {
+      const reason = errors.map((error) => error.message).join("; ") || "no repository data";
+      throw new Error(`Security policy query failed for ${owner}/${name}: ${reason}`);
+    }
+
+    return repository.securityPolicyUrl;
   }
 
   private async countOpenIssuesByLabel(repositoryFullName: string, label: string): Promise<number> {

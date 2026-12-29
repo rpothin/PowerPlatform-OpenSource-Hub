@@ -109,3 +109,4 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - Confirmed: GitHub's REST community profile returns no `security_policy` entry (checked on three affected repositories for which GraphQL returns a URL), so the provider's REST fallback always reports no policy.
   - Inferred: Edge hydration batch 15 took 111 s in runs 1 and 1v and 9 s in 1d, consistent with a REST fallback waiting on the search rate limit.
   - Unknown: the GraphQL error that triggers the fallback; the new log line will capture it if it recurs.
+- **Fix applied after run 1d:** the REST fallback now reads `securityPolicyUrl` with a single-repository GraphQL query; a failed query is a detail failure. Checked live with the batch query forced to fail (not a soak run).
