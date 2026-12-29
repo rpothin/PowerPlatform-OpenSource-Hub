@@ -270,6 +270,7 @@ export class OctokitRepositoryProvider implements CandidateProvider {
         // (all alias keys absent) with no error payload. Fall back to individual REST calls
         // so repos are not incorrectly marked as inaccessible (which would fail sentinel checks).
         if (!hasAnyRepoData) {
+          logRestFallback("empty_response", i / batchSize, batch);
           for (const repo of batch) {
             try {
               result.set(repo.fullName, await this.getRepositoryDetails(repo.fullName, repo));
@@ -331,6 +332,7 @@ export class OctokitRepositoryProvider implements CandidateProvider {
               // restrictions without surfacing an explicit GraphQL error (behaviour differs by
               // org). Fall back to REST — getRepositoryDetails() calls repos.get first, so a
               // 403 PAT-policy error surfaces immediately and can be classified by the caller.
+              logRestFallback("null_repository", i / batchSize, [repo]);
               try {
                 result.set(repo.fullName, await this.getRepositoryDetails(repo.fullName, repo));
               } catch (fallbackError) {
@@ -356,6 +358,7 @@ export class OctokitRepositoryProvider implements CandidateProvider {
         // failing batch does not poison all 20 repos at once. With a classic PAT, REST
         // succeeds for all public repos; PAT-policy errors from REST are still classified
         // by the caller via isPatPolicyError().
+        logRestFallback("batch_error", i / batchSize, batch, batchLevelError);
         for (const repo of batch) {
           try {
             result.set(repo.fullName, await this.getRepositoryDetails(repo.fullName, repo));
@@ -456,6 +459,30 @@ export class OctokitRepositoryProvider implements CandidateProvider {
       throw error;
     }
   }
+}
+
+// Diagnostic only: REST fallbacks cannot supply every GraphQL field (for example securityPolicyUrl).
+function logRestFallback(
+  reason: "empty_response" | "null_repository" | "batch_error",
+  batchIndex: number,
+  repositories: SearchRepository[],
+  error?: unknown
+): void {
+  const { status, message } = (error ?? {}) as { status?: unknown; message?: unknown };
+  console.warn(
+    JSON.stringify({
+      ts: new Date().toISOString(),
+      source: "provider",
+      event: "graphql_rest_fallback",
+      reason,
+      batchIndex,
+      repositories: repositories.map((repository) => repository.fullName),
+      ...(typeof status === "number" ? { status } : {}),
+      ...(typeof message === "string"
+        ? { error: message.replace(/(gh[a-z]_|github_pat_)[A-Za-z0-9_]+/g, "[redacted]").slice(0, 300) }
+        : {})
+    })
+  );
 }
 
 function mapSearchRepository(item: GitHubSearchRepositoryItem): SearchRepository {

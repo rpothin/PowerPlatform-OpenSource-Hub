@@ -88,3 +88,24 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - edge: 1/2 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta n/a), avg 442 s, trend 240
   - external: 2/2 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 158 s, trend 240 → 240
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+
+### Run 1d — 2026-12-28 22:16 -05:00 — pass
+
+- **Scheduled slot:** unscheduled
+- **Run IDs:** edge `10aa56d3-9bad-4f97-952f-a89f6c609a06`, external `c2189878-a745-4e2f-b20a-1dc443237b03`
+- **Edge (Cron → pg_net):** succeeded, 240 records, 337 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 240 records, 141 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×50
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4912, search 30, graphql 4998 → core 4910, search 30, graphql 4988
+- **Anomalies and causes:**
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Sync health:**
+  - edge: 2/3 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 390 s, trend 240 → 240
+  - external: 3/3 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 152 s, trend 240 → 240 → 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+- **Note:** uncounted diagnostic run with fallback logging; no fallback occurred. Findings for the differences in run 1v:
+  - Confirmed: GitHub's REST community profile returns no `security_policy` entry (checked on three affected repositories for which GraphQL returns a URL), so the provider's REST fallback always reports no policy.
+  - Inferred: Edge hydration batch 15 took 111 s in runs 1 and 1v and 9 s in 1d, consistent with a REST fallback waiting on the search rate limit.
+  - Unknown: the GraphQL error that triggers the fallback; the new log line will capture it if it recurs.

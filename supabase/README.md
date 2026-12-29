@@ -322,7 +322,7 @@ The runner picks the run number from the slot time (override with `-- --run N`) 
 > Organization token-lifetime policies can reject the soak token for some repositories. Both workers skip those, as the production generator does. A label such as `-- --run 1v` records an uncounted verification run.
 
 > [!WARNING]
-> Known open difference: the verification run after run 1 found 20 records without a security policy URL in Edge but not in the external worker. A GraphQL batch falling back to REST is the likely, unconfirmed cause. Such a difference marks a run as `fail`.
+> Known open difference: the verification run after run 1 found 20 records without a security policy URL in Edge but not in the external worker. GitHub's REST community profile has no security policy entry, so the provider's REST fallback always reports none; the production generator uses the same fallback. One hydration batch took about 111 s in the affected runs and 9 s in a matching run, consistent with a fallback; the GraphQL error that triggers it has not been captured yet. Both workers now log `graphql_rest_fallback` (reason, status, repositories), and the runner copies it into the journal. Such a difference marks a run as `fail`. No behavior has changed.
 
 **Stop** an interrupted run with `supabase stop --project-id pposhsoak202612`. Do not add `--no-backup`: it deletes the run history. The next invocation closes any run left `running` and records it as an anomaly. To end the soak early, also disable the scheduled session automation.
 

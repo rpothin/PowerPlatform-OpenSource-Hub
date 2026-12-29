@@ -348,6 +348,15 @@ async function runSync({ workdir, env, secret, runNumber }) {
     }
   }
 
+  const edgeLogs = command("docker", ["logs", `supabase_edge_runtime_${projectId}`], { allowFailure: true });
+  for (const [worker, text] of [["Edge", `${edgeLogs.stdout}\n${edgeLogs.stderr}`], ["External", external.stderr]]) {
+    for (const [line] of text.matchAll(/\{"ts"[^\r\n]*"event":"graphql_rest_fallback"[^\r\n]*\}/g)) {
+      const entry = JSON.parse(line);
+      anomalies.push(`${worker} REST fallback (${entry.reason}, batch ${entry.batchIndex}, ${entry.repositories.length} repositories): `
+        + `${entry.status ?? ""} ${entry.error ?? "no error"}`);
+    }
+  }
+
   if (reference?.metrics?.patPolicyFailures > 0) {
     anomalies.push(`Skipped by organization token policy (external worker): ${reference.metrics.patPolicyFailureNames.join(", ")}`);
   }
