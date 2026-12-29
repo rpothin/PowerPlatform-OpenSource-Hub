@@ -146,3 +146,26 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - edge: 4/5 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 370 s, trend 240 → 240 → 240 → 240
   - external: 5/5 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 166 s, trend 240 → 240 → 240 → 240 → 240
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+
+### Run 3 — missed
+
+- **Scheduled slot:** 2026-12-29 14:00 -05:00
+- **Anomalies and causes:** No run was recorded at the scheduled time. The automation next reached this session at 18:11; the reason for the delay is unverified. A separate late verification is recorded below and does not replace the missed slot.
+
+### Run 3-late — 2026-12-29 18:23 -05:00 — pass
+
+- **Scheduled slot:** unscheduled
+- **Run IDs:** edge `97b03e5e-dc5f-4d44-9025-1e0d9ef016e6`, external `b1afa4e4-54b6-42b3-b9d9-2bd0cecab629`
+- **Edge (Cron → pg_net):** succeeded, 240 records, 442 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 240 records, 182 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×64
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4977, search 30, graphql 5000 → core 4901, search 30, graphql 4973
+- **Anomalies and causes:**
+  - Edge REST fallback (batch_error, batch 0, 20 repositories): 502 <html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html>
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Sync health:**
+  - edge: 5/6 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 385 s, trend 240 → 240 → 240 → 240 → 240
+  - external: 6/6 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 169 s, trend 240 → 240 → 240 → 240 → 240 → 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
