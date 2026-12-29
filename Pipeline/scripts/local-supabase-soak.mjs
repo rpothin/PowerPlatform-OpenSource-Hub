@@ -102,7 +102,7 @@ async function noteMissedRuns(runNumber) {
 }
 
 async function writeEntry(runNumber, outcome, fields) {
-  const lines = Object.entries(fields).map(([name, value]) => `- **${name}:** ${redact(value)}`);
+  const lines = Object.entries(fields).map(([name, value]) => `- **${name}:** ${redact(value)}`.replace(/ +$/gm, ""));
   await appendFile(journalPath, `\n### Run ${runNumber} — ${localStamp()} — ${outcome}\n\n${lines.join("\n")}\n`);
 }
 
