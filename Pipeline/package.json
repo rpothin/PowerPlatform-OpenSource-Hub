@@ -21,7 +21,8 @@
     "experiment:supabase-edge-stop": "node scripts/local-supabase-experiment.mjs unschedule-edge",
     "experiment:supabase-scheduler-secret": "node scripts/local-supabase-experiment.mjs set-scheduler-secret",
     "experiment:supabase-scheduler-secret-clear": "node scripts/local-supabase-experiment.mjs clear-scheduler-secret",
-    "experiment:supabase-compare": "node scripts/local-supabase-experiment.mjs compare"
+    "experiment:supabase-compare": "node scripts/local-supabase-experiment.mjs compare",
+    "experiment:supabase-soak-run": "npm run build --silent && node scripts/local-supabase-soak.mjs"
   },
   "dependencies": {
     "@octokit/plugin-retry": "^8.1.1",

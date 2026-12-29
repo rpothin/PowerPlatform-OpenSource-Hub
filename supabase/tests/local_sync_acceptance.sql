@@ -177,6 +177,46 @@ begin
     raise exception 'Promotion mutated human-owned curated overlay data';
   end if;
 
+  delete from experiment.sync_runs;
+  insert into experiment.sync_runs
+    (run_id, mode, comparison_id, status, phase, criteria, started_at, completed_at, lease_until, attempts, metrics, failure)
+  values
+    (v_first, 'edge', 'health', 'succeeded', 'complete', '[]', now() - interval '3 hours',
+      now() - interval '3 hours' + interval '60 seconds', null, 30, '{"generatedRecords":240}', null),
+    (v_second, 'edge', 'health', 'succeeded', 'complete', '[]', now() - interval '2 hours',
+      now() - interval '2 hours' + interval '90 seconds', null, 31, '{"generatedRecords":244}', null),
+    (v_changed, 'edge', 'health', 'failed', 'complete', '[]', now() - interval '1 hour',
+      now() - interval '1 hour' + interval '5 seconds', null, 2, '{}', 'fixture failure'),
+    (v_empty, 'edge', 'health', 'running', 'hydrate', '[]', now() - interval '10 minutes',
+      null, now() - interval '1 minute', 4, '{}', null),
+    (v_missing, 'external', 'health', 'running', 'search', '[]', now() - interval '1 hour',
+      null, null, 0, '{}', null);
+  select to_jsonb(health) into v_report from experiment.sync_health health where mode = 'edge';
+  if (v_report ->> 'total_runs')::int <> 4
+     or (v_report ->> 'failed_runs_7d')::int <> 1
+     or v_report ->> 'last_failure' <> 'fixture failure'
+     or (v_report ->> 'expired_lease_runs')::int <> 1
+     or (v_report ->> 'stuck_runs')::int <> 1
+     or (v_report ->> 'last_success_run_id')::uuid <> v_second
+     or (v_report ->> 'last_success_records')::int <> 244
+     or (v_report ->> 'success_record_delta')::int <> 4
+     or v_report ->> 'last_run_status' <> 'running'
+     or (v_report ->> 'last_run_attempts')::int <> 4
+     or (v_report ->> 'avg_success_duration_seconds')::int <> 75
+     or jsonb_array_length(v_report -> 'record_count_trend') <> 2 then
+    raise exception 'Edge sync health is incorrect: %', v_report;
+  end if;
+  select to_jsonb(health) into v_report from experiment.sync_health health where mode = 'external';
+  if (v_report ->> 'stuck_runs')::int <> 1 or (v_report ->> 'expired_lease_runs')::int <> 0
+     or v_report ->> 'last_success_run_id' is not null then
+    raise exception 'External sync health is incorrect: %', v_report;
+  end if;
+
+  if has_table_privilege('anon', 'experiment.sync_health', 'SELECT')
+     or has_table_privilege('authenticated', 'experiment.sync_health', 'SELECT')
+     or not has_table_privilege('service_role', 'experiment.sync_health', 'SELECT') then
+    raise exception 'Sync health view privileges are incorrect';
+  end if;
   if has_schema_privilege('anon', 'experiment', 'USAGE')
      or has_schema_privilege('authenticated', 'experiment', 'USAGE')
      or has_table_privilege('anon', 'experiment.catalog_last_good', 'SELECT')

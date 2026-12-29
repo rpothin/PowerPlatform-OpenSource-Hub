@@ -322,6 +322,11 @@ async function runExternalWorker() {
   const outputPath = path.join(scratchDirectory, `external-${runId}.json`);
   const metricsPath = path.join(scratchDirectory, `external-${runId}-metrics.json`);
   await mkdir(scratchDirectory, { recursive: true });
+  const redactToken = (message) => message.replaceAll(token, "[redacted]").slice(0, 1500);
+  // stderr keeps the stdout result parseable.
+  const log = (event, fields = {}) => console.error(JSON.stringify(
+    { ts: new Date().toISOString(), source: "external", event, runId, ...fields }
+  ));
   try {
     const startSql = `do $external_start$ begin
       insert into experiment.sync_runs (run_id, mode, comparison_id, status, phase, criteria)
@@ -332,6 +337,7 @@ async function runExternalWorker() {
       end if;
     end $external_start$;`;
     await runSupabaseQuery(startSql);
+    log("run_started", { comparisonId });
 
     const result = await generateRepositoryDetails({
       configPath: criteriaPath,
@@ -342,6 +348,7 @@ async function runExternalWorker() {
       workflowRunId: comparisonId
     });
     assertUnique(result.records, "External worker candidate");
+    log("candidate_generated", { records: result.records.length, detailFailures: result.metrics.detailFailures });
 
     for (let offset = 0; offset < result.records.length; offset += 50) {
       const batch = result.records.slice(offset, offset + 50);
@@ -363,8 +370,10 @@ async function runExternalWorker() {
         metrics = ${sqlJson(result.metrics)}
       where run_id = ${sqlString(runId)}::uuid and status = 'running';`);
     const outcome = await runSupabaseQuery(`select public.experiment_finalize_run(${sqlString(runId)}::uuid);`);
+    log("run_finalized", { records: result.records.length });
     console.log(JSON.stringify({ runId, comparisonId, recordCount: result.records.length, outcome }, null, 2));
   } catch (error) {
+    log("run_failed", { error: redactToken(error instanceof Error ? error.message : String(error)) });
     await runSupabaseQuery(`
       update experiment.sync_runs set status = 'failed', phase = 'complete',
         completed_at = now(), failure = ${sqlString(error instanceof Error ? error.message : String(error))}

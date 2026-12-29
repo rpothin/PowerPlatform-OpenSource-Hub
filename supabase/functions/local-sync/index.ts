@@ -32,8 +32,19 @@ if (!/^[a-f0-9]{64}$/i.test(schedulerSecret)) {
   throw new Error("PPOSH_SCHEDULER_SECRET must be a 32-byte hexadecimal value.");
 }
 
+function redact(message: string): string {
+  return [serviceRoleKey, githubToken, schedulerSecret].reduce<string>(
+    (value, secret) => (secret ? value.replaceAll(secret, "[redacted]") : value),
+    message
+  ).slice(0, 1500);
+}
+
+function log(event: string, fields: Record<string, unknown> = {}): void {
+  console.log(JSON.stringify({ ts: new Date().toISOString(), source: "edge", event, ...fields }));
+}
+
 function getLocalGitHubApiBaseUrl(): string | undefined {
-  if (githubApiBaseUrl === undefined) {
+  if (!githubApiBaseUrl) {
     return undefined;
   }
   const target = new URL(githubApiBaseUrl);
@@ -159,6 +170,7 @@ Deno.serve(async (request) => {
     const presentedSchedulerSecret = request.headers.get("x-pposh-scheduler-secret") ?? "";
     const schedulerAuthorized = constantTimeSecretEqual(presentedSchedulerSecret, schedulerSecret);
     if (!schedulerAuthorized && !(await isValidUserJwt(request))) {
+      log("unauthorized");
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -166,6 +178,7 @@ Deno.serve(async (request) => {
     if (!work) {
       return Response.json({ status: "idle" });
     }
+    log("work_claimed", { runId: work.run_id, phase: work.phase, criterionIndex: work.criterion_index });
     if (work.phase === "search") {
       await stepSearch(work);
     } else if (work.phase === "hydrate") {
@@ -179,10 +192,12 @@ Deno.serve(async (request) => {
       const candidate = await rpc<RepositoryRecord[]>("experiment_get_candidate_records", { p_run_id: work.run_id });
       validateRecords(candidate, "Generated data");
       const result = await rpc<Record<string, unknown>>("experiment_finalize_run", { p_run_id: work.run_id });
+      log("run_finalized", { runId: work.run_id, status: result.status, count: result.count, failure: result.failure });
       return Response.json({ runId: work.run_id, result });
     } else {
       throw new Error(`Unsupported run phase '${work.phase}'.`);
     }
+    log("checkpointed", { runId: work.run_id, phase: work.phase });
     return Response.json({ runId: work.run_id, phase: work.phase, status: "checkpointed" });
   } catch (error) {
     if (work?.run_id) {
@@ -191,7 +206,11 @@ Deno.serve(async (request) => {
         p_message: error instanceof Error ? error.message : "Edge worker failed."
       }).catch(() => undefined);
     }
-    console.error(error instanceof Error ? error.message : "Local Edge worker failed.");
+    log("work_failed", {
+      runId: work?.run_id,
+      phase: work?.phase,
+      error: redact(error instanceof Error ? error.message : "Local Edge worker failed.")
+    });
     return Response.json({ status: "failed" }, { status: 500 });
   }
 });

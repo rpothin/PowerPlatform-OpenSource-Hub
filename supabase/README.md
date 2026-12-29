@@ -293,6 +293,33 @@ order by started_at desc;
 
 The package scripts `experiment:supabase-edge-schedule`, `experiment:supabase-edge-arm`, and `experiment:supabase-edge-stop` control the local schedule/arm flag. Before treating a scheduled attempt as successful, require a terminal `succeeded` run and confirm the corresponding pg_net HTTP response, not merely a cron job row, queued request, or created run.
 
+## Reliability soak (Phase 1 step 4)
+
+Seven local runs from 2026-12-28 to 2026-12-31 against live GitHub. Slots, pass criteria and results are in [`soak/journal.md`](soak/journal.md).
+
+> [!IMPORTANT]
+> The soak needs a fine-grained, public-repository, read-only GitHub token in the **user-level** environment variable `PPOSH_SOAK_GITHUB_TOKEN`. The runner reads it into its own process environment and never prints it. Revoke the token and remove the variable after the soak.
+
+**Run** one soak run from the repository root (the machine must be on, with Docker Desktop installed):
+
+```powershell
+npm --prefix Pipeline run experiment:supabase-soak-run
+```
+
+The runner picks the run number from the slot time (override with `-- --run N`) and notes earlier slots without an entry as missed. It then:
+
+1. starts Docker Desktop if needed, and a stack from a temporary copy of this directory with project ID `pposhsoak202612` on ports 57300–57309, so the database volume and run history persist between runs;
+2. applies pending migrations and imports the baseline only when the database is empty;
+3. waits for the Edge function to answer `idle`, arms one run, schedules Cron, and tracks the run by ID until it finishes and pg_net records the response;
+4. unschedules, runs the external worker as the reference, compares stable fields, and appends the journal entry;
+5. always unschedules, clears the Vault secret, stops the stack (keeping volumes) and removes the temporary directory.
+
+`-- --smoke` exercises the same flow against the local fixture, with no token, in a separate project (`pposhsoaksmoke`, ports 57320–57329) and a temporary journal. It also runs the SQL acceptance fixture and database advisors.
+
+**Inspect** the journal and the per-run Edge logs in `soak/logs/` (not committed). Both workers emit JSON log lines carrying `runId`. While a stack is running, `experiment.sync_health` (private schema, `service_role` only) summarizes runs per mode: last success, recent failures, expired or stuck leases, attempts, record-count trend and duration.
+
+**Stop** an interrupted run with `supabase stop --project-id pposhsoak202612`. Do not add `--no-backup`: it deletes the run history. The next invocation closes any run left `running` and records it as an anomaly. To end the soak early, also disable the scheduled session automation.
+
 ## Security boundary and lifecycle
 
 - The experiment schema, tables, RPCs, service key, local Auth user, GitHub token, fixture, and database are local only. No `supabase link`, remote CLI target, hosted project, deployment, production workflow, or production data was used.
@@ -320,7 +347,8 @@ supabase stack stop --stack $env:SUPABASE_STACK --workdir (Get-Location).Path
 Implementation files:
 
 - `supabase\config.jsonc`: isolated project/API settings and process-env mappings for local Edge secrets.
-- `supabase\migrations\`: private schema, state machine/RPCs, scheduling function, hydration parity, Edge schema-validation RPC, timeout, and count-delta guard fix.
+- `supabase\migrations\`: private schema, state machine/RPCs, scheduling function, hydration parity, Edge schema-validation RPC, timeout, count-delta guard fix, and the `sync_health` view.
+- `Pipeline\scripts\local-supabase-soak.mjs`: one reliability-soak run (see above).
 - `supabase\functions\local-sync\index.ts`: one-step Edge worker, provider calls, checkpoint writes, and complete-candidate validation.
 - `supabase\functions\local-sync\deno.json`: pinned Deno npm mappings; the AJV entry is an exact module mapping, not a prefix.
 - `Pipeline\scripts\local-supabase-experiment.mjs`: baseline import, external worker staging, schedule controls, and comparison command dispatch.
