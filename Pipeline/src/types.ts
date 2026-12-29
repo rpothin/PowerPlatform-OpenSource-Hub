@@ -207,6 +207,20 @@ export function isMissingAliasError(error: unknown): error is MissingAliasError 
   return error instanceof Error && (error as Partial<MissingAliasError>).isMissingAlias === true;
 }
 
+/** Returns true if the error is a GitHub enterprise PAT-policy rejection (HTTP 403 with lifetime restriction message). */
+export function isPatPolicyError(error: unknown): boolean {
+  const messageSources = [
+    error instanceof Error ? error.message : undefined,
+    error instanceof Error ? (error.cause instanceof Error ? error.cause.message : undefined) : undefined,
+  ];
+  const octokitError = error as { response?: { data?: { message?: string } } };
+  if (octokitError?.response?.data?.message) {
+    messageSources.push(octokitError.response.data.message);
+  }
+  const combined = messageSources.filter(Boolean).join(" ").toLowerCase();
+  return combined.includes("fine-grained personal access tokens") || combined.includes("enterprise forbids access");
+}
+
 export interface PipelineMetrics {
   criteriaCount: number;
   searchRequests: number;

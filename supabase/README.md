@@ -318,6 +318,12 @@ The runner picks the run number from the slot time (override with `-- --run N`) 
 
 **Inspect** the journal and the per-run Edge logs in `soak/logs/` (not committed). Both workers emit JSON log lines carrying `runId`. While a stack is running, `experiment.sync_health` (private schema, `service_role` only) summarizes runs per mode: last success, recent failures, expired or stuck leases, attempts, record-count trend and duration.
 
+> [!NOTE]
+> Organization token-lifetime policies can reject the soak token for some repositories. Both workers skip those, as the production generator does. A label such as `-- --run 1v` records an uncounted verification run.
+
+> [!WARNING]
+> Known open difference: the verification run after run 1 found 20 records without a security policy URL in Edge but not in the external worker. A GraphQL batch falling back to REST is the likely, unconfirmed cause. Such a difference marks a run as `fail`.
+
 **Stop** an interrupted run with `supabase stop --project-id pposhsoak202612`. Do not add `--no-backup`: it deletes the run history. The next invocation closes any run left `running` and records it as an anomaly. To end the soak early, also disable the scheduled session automation.
 
 ## Security boundary and lifecycle

@@ -84,7 +84,9 @@ async function readJournal() {
 async function chooseRunNumber() {
   const explicit = process.argv.indexOf("--run");
   if (explicit >= 0) {
-    return Number(process.argv[explicit + 1]);
+    // A non-numeric label such as "1v" records an uncounted verification run.
+    const value = process.argv[explicit + 1] ?? "";
+    return /^\d+$/.test(value) ? Number(value) : value;
   }
   const now = Date.now() + 30 * 60_000;
   return Math.max(1, slots.filter((slot) => new Date(slot).getTime() <= now).length);
@@ -344,6 +346,10 @@ async function runSync({ workdir, env, secret, runNumber }) {
         .filter((key) => !volatileKeys.has(key) && JSON.stringify(a[key]) !== JSON.stringify(b[key]));
       anomalies.push(`${name} differs in: ${fields.join(", ") || "key order only"}`);
     }
+  }
+
+  if (reference?.metrics?.patPolicyFailures > 0) {
+    anomalies.push(`Skipped by organization token policy (external worker): ${reference.metrics.patPolicyFailureNames.join(", ")}`);
   }
 
   const health = await query(workdir, "select * from experiment.sync_health order by mode");

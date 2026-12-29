@@ -41,3 +41,50 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
 ```
 
 ## Runs
+
+### Run 1 — 2026-12-28 21:49 -05:00 — pass (failed safely)
+
+- **Scheduled slot:** 2026-12-28 (tonight)
+- **Run IDs:** edge `8f303dae-bdf0-4846-97f3-b095ff1dcdd7`, external `0f2389ed-42c5-4299-879f-2fca0a8cd67d`
+- **Edge (Cron → pg_net):** failed, 240 records, 442 s, 49 attempts, 4 detail failures
+- **External reference:** succeeded, 240 records, 159 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×66
+- **Differences:** not comparable (a run did not succeed)
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4900, search 30, graphql 4975 → core 4824, search 30, graphql 4944
+- **Anomalies and causes:** 
+  - Edge failure: Candidate has 4 detail hydration failure(s)
+  - Cause (confirmed from the persisted external metrics): `Azure` and `Azure-Samples` token-lifetime policies reject the fine-grained token for 4 repositories. The external worker and the production generator skip them; the Edge function counted them as detail failures. Fixed after this run by sharing the generator's classification. The finalizer guard is unchanged.
+- **Sync health:** 
+  - edge: 0/1 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success n/a records (delta n/a), avg n/a s, trend n/a
+  - external: 1/1 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta n/a), avg 159 s, trend 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+
+### Run 1v — 2026-12-28 22:03 -05:00 — fail
+
+- **Scheduled slot:** unscheduled
+- **Run IDs:** edge `fa35f58b-2556-4062-b9a6-e15fc6c7fee2`, external `c7f34f19-094c-4873-a656-4eff7af0d5e4`
+- **Edge (Cron → pg_net):** succeeded, 240 records, 442 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 240 records, 157 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×66
+- **Differences:** missing 0, extra 0, stable-field differences 20
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4998, search 30, graphql 4944 → core 4915, search 30, graphql 4998
+- **Anomalies and causes:** 
+  - microsoft/frontiertour27-ILL224-see-how-far-one-agent-goes-in-copilot-studio differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/Power-CAT-Tools differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/Power-Fx differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/power-platform-skills differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/PowerApps-Samples differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/PowerApps-Tooling differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/powercat-creator-kit differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/powerplatform differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/powerplatform-actions differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - microsoft/powerplatform-build-tools differs in: isSecurityPolicyEnabled, securityPolicyUrl
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+  - Note: uncounted verification of the token-policy fix, not one of the 7 runs.
+  - Cause of the differences (likely, not confirmed): 20 records, one hydration batch, have no security policy URL in Edge (39 records have one in Edge, 59 in the external worker, in both Edge runs). The provider's REST fallback yields null for this field, so one Edge GraphQL batch probably failed and fell back. The provider does not log fallbacks.
+- **Sync health:** 
+  - edge: 1/2 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta n/a), avg 442 s, trend 240
+  - external: 2/2 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 158 s, trend 240 → 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)

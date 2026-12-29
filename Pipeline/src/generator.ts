@@ -6,7 +6,7 @@ import { loadSearchCriteria } from "./config.js";
 import { writeGeneratedRepositoryFilesAtomically } from "./generatedFiles.js";
 import { deduplicateByFullName, isRecentlyUpdated, normalizeRepositoryRecord, serializeRecords, sortByPopularity } from "./normalization.js";
 import { validateRecordsWithSchema } from "./schema.js";
-import { isMissingAliasError } from "./types.js";
+import { isMissingAliasError, isPatPolicyError } from "./types.js";
 import type { CandidateProvider, GenerateResult, PipelineMetrics, RepositoryRecord } from "./types.js";
 
 export interface GenerateOptions {
@@ -23,20 +23,6 @@ export interface GenerateOptions {
   maxRepositoryAgeMonths?: number;
   minPopularityScore?: number;
   continueOnRepositoryError?: boolean;
-}
-
-/** Returns true if the error is a GitHub enterprise PAT-policy rejection (HTTP 403 with lifetime restriction message). */
-function isPatPolicyError(error: unknown): boolean {
-  const messageSources = [
-    error instanceof Error ? error.message : undefined,
-    error instanceof Error ? (error.cause instanceof Error ? error.cause.message : undefined) : undefined,
-  ];
-  const octokitError = error as { response?: { data?: { message?: string } } };
-  if (octokitError?.response?.data?.message) {
-    messageSources.push(octokitError.response.data.message);
-  }
-  const combined = messageSources.filter(Boolean).join(" ").toLowerCase();
-  return combined.includes("fine-grained personal access tokens") || combined.includes("enterprise forbids access");
 }
 
 export async function generateRepositoryDetails(options: GenerateOptions): Promise<GenerateResult> {

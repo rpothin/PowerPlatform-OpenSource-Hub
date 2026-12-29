@@ -2,7 +2,7 @@ import { createGitHubClient } from "../../../Pipeline/dist/githubClient.js";
 import { deduplicateByFullName, isRecentlyUpdated, normalizeRepositoryRecord, sortByPopularity } from "../../../Pipeline/dist/normalization.js";
 import { OctokitRepositoryProvider } from "../../../Pipeline/dist/providers.js";
 import { createSchemaValidatorFromSchemas } from "../../../Pipeline/dist/schema-validation.js";
-import { isMissingAliasError } from "../../../Pipeline/dist/types.js";
+import { isMissingAliasError, isPatPolicyError } from "../../../Pipeline/dist/types.js";
 import { constantTimeSecretEqual } from "../../../Pipeline/dist/scheduler-secret.js";
 import generatedSchema from "../../../Configuration/Schemas/GitHubRepositoriesDetails.schema.json" with { type: "json" };
 import definitionsSchema from "../../../Configuration/Schemas/GitHubRepositoryDefinitions.schema.json" with { type: "json" };
@@ -137,11 +137,16 @@ async function stepHydrate(item: WorkItem, candidates: SearchRepository[]): Prom
     const result = results.get(repository.fullName);
     if (result === undefined) {
       detailFailures += 1;
+      log("detail_failed", { runId: item.run_id, repository: repository.fullName, error: "No result returned." });
     } else if (result instanceof Error) {
       if (isMissingAliasError(result)) {
         missingRepoSkips += 1;
+      } else if (isPatPolicyError(result)) {
+        // Matches the generator: organization token policies are a skip, not a failure.
+        log("pat_policy_skipped", { runId: item.run_id, repository: repository.fullName });
       } else {
         detailFailures += 1;
+        log("detail_failed", { runId: item.run_id, repository: repository.fullName, error: redact(result.message) });
       }
     } else {
       const record = normalizeRepositoryRecord(repository, result, provenance);
