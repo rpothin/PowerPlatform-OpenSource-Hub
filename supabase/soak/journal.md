@@ -187,3 +187,9 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - edge: 6/7 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 377 s, trend 240 → 240 → 240 → 240 → 240 → 240
   - external: 7/7 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 169 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+
+### Run 4 — 2026-12-30 10:04 -05:00 — blocked: run could not complete
+
+- **Scheduled slot:** 2026-12-30 10:00
+- **Anomalies and causes:** The runner reported Docker unavailable after its startup wait. Docker became available shortly afterward; the reason for the delay is unverified. No sync was run.
+- **Cleanup:** The runner did not start the soak stack or alter cron or Vault in this attempt; the previous run reported them cleared. No running containers were found, and task-started Docker Desktop was stopped. Soak volumes were preserved.
