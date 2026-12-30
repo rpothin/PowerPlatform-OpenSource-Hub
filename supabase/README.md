@@ -312,7 +312,7 @@ The runner picks the run number from the slot time (override with `-- --run N`) 
 2. applies pending migrations and imports the baseline only when the database is empty;
 3. waits for the Edge function to answer `idle`, arms one run, schedules Cron, and tracks the run by ID until it finishes and pg_net records the response;
 4. unschedules, runs the external worker as the reference, compares stable fields, and appends the journal entry;
-5. always unschedules, clears the Vault secret, stops the stack (keeping volumes) and removes the temporary directory.
+5. unschedules, clears the Vault secret, stops the stack (keeping volumes) and removes the temporary directory when the stack was started. Docker Desktop is left running between runs by user decision.
 
 `-- --smoke` exercises the same flow against the local fixture, with no token, in a separate project (`pposhsoaksmoke`, ports 57320–57329) and a temporary journal. It also runs the SQL acceptance fixture and database advisors.
 

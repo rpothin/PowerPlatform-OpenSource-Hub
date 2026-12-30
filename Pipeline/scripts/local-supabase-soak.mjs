@@ -117,14 +117,13 @@ function readUserToken() {
 function ensureDocker() {
   const running = () => command("docker", ["info", "--format", "{{.ServerVersion}}"], { allowFailure: true, timeout: 60_000 }).status === 0;
   if (running()) {
-    return false;
+    return;
   }
   progress("Docker is not running; starting Docker Desktop.");
   command("docker", ["desktop", "start", "--timeout", "180"], { allowFailure: true, timeout: 200_000 });
   if (!running()) {
     throw new Error("Docker is not available.");
   }
-  return true;
 }
 
 function projectVolumes() {
@@ -419,7 +418,6 @@ async function main() {
   }
 
   let workdir;
-  let startedDocker = false;
   let stackStarted = false;
   let env;
   let result;
@@ -438,7 +436,7 @@ async function main() {
       env.GITHUB_API_BASE_URL = `http://host.docker.internal:${fixture.port}`;
     }
 
-    startedDocker = ensureDocker();
+    ensureDocker();
     const hadHistory = projectVolumes().length > 0;
     workdir = await prepareWorkdir(!smoke);
     progress(`Starting isolated stack ${projectId} (${hadHistory ? "existing" : "new"} volumes).`);
@@ -479,15 +477,14 @@ async function main() {
     if (workdir) {
       await rm(workdir, { recursive: true, force: true }).catch(() => cleanup.push("temporary workdir not removed"));
     }
-    if (startedDocker && command("docker", ["ps", "-q"], { allowFailure: true }).stdout.trim() === "") {
-      command("docker", ["desktop", "stop"], { allowFailure: true, timeout: 200_000 });
-    }
   }
 
   await writeEntry(runNumber, result.outcome, {
     "Scheduled slot": slotLabel,
     ...result.fields,
-    "Cleanup": cleanup.length === 0 ? "cron unscheduled, Vault secret cleared, stack stopped (volumes kept)" : cleanup.join("; ")
+    "Cleanup": cleanup.length !== 0 ? cleanup.join("; ") : stackStarted
+      ? "cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running"
+      : "soak stack was not started; cron and Vault were not changed by this attempt; Docker Desktop left as-is"
   });
   progress(`Run ${runNumber}: ${result.outcome}. Journal: ${journalPath}`);
   process.exitCode = result.outcome.startsWith("pass") && cleanup.length === 0 ? 0 : 1;

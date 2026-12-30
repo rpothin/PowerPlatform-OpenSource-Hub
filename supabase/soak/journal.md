@@ -193,3 +193,23 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
 - **Scheduled slot:** 2026-12-30 10:00
 - **Anomalies and causes:** The runner reported Docker unavailable after its startup wait. Docker became available shortly afterward; the reason for the delay is unverified. No sync was run.
 - **Cleanup:** The runner did not start the soak stack or alter cron or Vault in this attempt; the previous run reported them cleared. No running containers were found, and task-started Docker Desktop was stopped. Soak volumes were preserved.
+
+### Run 4 (replacement) — 2026-12-30 10:44 -05:00 — fail
+
+- **Scheduled slot:** 2026-12-30 10:00 was blocked; the user approved this counted replacement.
+- **Run IDs:** edge `21c98e80-1c75-4800-ac55-af794946ea02`, external `74f391b0-3b5f-4ca8-9e45-756268812378`
+- **Edge (Cron → pg_net):** running, 124 records, ? s, 37 attempts, 0 detail failures
+- **External reference:** succeeded, 241 records, 229 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP not observed; all responses 200×116, 500×40, 503×12
+- **Differences:** not comparable (a run did not succeed)
+- **Last-good:** 241 records; regressed: no; stuck or running runs: 1
+- **GitHub rate limit remaining:** core 4984, search 30, graphql 4966 → core 4965, search 30, graphql 4924
+- **Anomalies and causes:**
+  - Edge run did not finish within 20 minutes (attempts 37).
+  - Edge REST fallback (batch_error, batch 0, 20 repositories): 502 <html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html>
+  - The causes of the pg_net HTTP 500 and 503 responses are unverified. The Edge run was still marked running when the stack stopped; the runner closes abandoned runs on its next invocation.
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Sync health:**
+  - edge: 6/8 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 377 s, trend 240 → 240 → 240 → 240 → 240 → 240
+  - external: 8/8 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 241 records (delta 1), avg 176 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240 → 241
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
