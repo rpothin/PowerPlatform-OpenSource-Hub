@@ -6,14 +6,14 @@
   "hasIssues": true,
   "homepage": "https://msfthub.com",
   "isArchived": false,
-  "language": "MDX",
+  "language": "JavaScript",
   "license": {
     "key": "mit",
     "name": "MIT License",
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "hub",
-  "openIssuesCount": 14,
+  "openIssuesCount": 15,
   "owner": {
     "id": "138674662",
     "is_bot": false,
@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/mscerts"
   },
-  "updatedAt": "2026-12-29T10:24:44Z",
+  "updatedAt": "2026-12-30T10:58:44Z",
   "url": "https://github.com/mscerts/hub",
   "codeOfConduct": null,
   "forkCount": 41,
@@ -35,7 +35,7 @@
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
-    "name": "MDX"
+    "name": "JavaScript"
   },
   "securityPolicyUrl": null,
   "stargazerCount": 198,
@@ -54,8 +54,8 @@
     "powerplatform"
   ],
   "languages": [
-    "MDX",
     "JavaScript",
+    "MDX",
     "Astro",
     "TypeScript",
     "Shell",
@@ -69,6 +69,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 204,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-29T11:08:33.567Z",
-  "_workflowRunId": "52507557894"
+  "_generatedAt": "2026-12-30T11:08:30.990Z",
+  "_workflowRunId": "52737266351"
 }

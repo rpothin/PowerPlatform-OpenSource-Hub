@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots",
-  "openIssuesCount": 42,
+  "openIssuesCount": 43,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -30,7 +30,7 @@
   },
   "forkCount": 4,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": {
     "name": "DataHub App installer 0.9.1",
@@ -41,7 +41,7 @@
   "primaryLanguage": {
     "name": "TypeScript"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 21,
   "watchers": {
     "totalCount": 1
@@ -81,6 +81,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 22,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-29T11:08:33.567Z",
-  "_workflowRunId": "52507557894"
+  "_generatedAt": "2026-12-30T11:08:30.990Z",
+  "_workflowRunId": "52737266351"
 }

@@ -13,7 +13,7 @@
     "url": "https://api.github.com/licenses/mit"
   },
   "name": "FastTrack",
-  "openIssuesCount": 2,
+  "openIssuesCount": 3,
   "owner": {
     "id": "6154722",
     "is_bot": false,
@@ -30,13 +30,13 @@
   },
   "forkCount": 132,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": true,
+  "isSecurityPolicyEnabled": false,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "HTML"
   },
-  "securityPolicyUrl": "https://github.com/microsoft/FastTrack/security/policy",
+  "securityPolicyUrl": null,
   "stargazerCount": 240,
   "watchers": {
     "totalCount": 32
@@ -70,6 +70,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 272,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-29T11:08:33.567Z",
-  "_workflowRunId": "52507557894"
+  "_generatedAt": "2026-12-30T11:08:30.990Z",
+  "_workflowRunId": "52737266351"
 }
