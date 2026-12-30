@@ -169,3 +169,21 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - edge: 5/6 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 385 s, trend 240 → 240 → 240 → 240 → 240
   - external: 6/6 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 169 s, trend 240 → 240 → 240 → 240 → 240 → 240
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
+
+### Run 3 (replacement) — 2026-12-29 20:59 -05:00 — pass
+
+- **Scheduled slot:** 2026-12-29 14:00 was missed; the user approved this counted replacement.
+- **Run IDs:** edge `49ac399d-4d1c-4bbd-97ad-d32c76163939`, external `db2d88b8-3e7f-4245-9b52-33d6e314c5c2`
+- **Edge (Cron → pg_net):** succeeded, 240 records, 337 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 240 records, 168 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×51
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 240 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4988, search 30, graphql 5000 → core 4981, search 30, graphql 4977
+- **Anomalies and causes:**
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Fallback logging:** no `graphql_rest_fallback` events observed in either worker.
+- **Sync health:**
+  - edge: 6/7 succeeded, 1 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 377 s, trend 240 → 240 → 240 → 240 → 240 → 240
+  - external: 7/7 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 240 records (delta 0), avg 169 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept)
