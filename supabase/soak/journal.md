@@ -222,3 +222,22 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
 - **Inference, not a confirmed root cause:** the gaps between claims are consistent with repeated lease expiry while a hydrate request was slow or interrupted. Cron invokes every seven seconds, and a batch failure can trigger sequential per-repository REST/GraphQL fallback and retries. This can cause long work and overlapping invocations, but the available response bodies and structured logs do not establish why the local runtime returned 500/503 or whether overlap caused those responses. The observed 502 cannot explain the earlier stall.
 - **Proposed follow-up, not implemented:** capture sanitized full runtime failure logs and response metadata; bound GitHub request/retry and per-checkpoint work, and evaluate scheduler backpressure plus lease renewal/fencing so expired workers cannot write stale results. Test with slow/502 fixtures and verify last-good and both worker paths. Smaller batches or stricter timeouts can reduce throughput or cause safe failures; lease/fencing changes risk concurrency regressions and need explicit review. See [Supabase Edge status codes](https://supabase.com/docs/guides/functions/status-codes) and [pg_net response storage](https://supabase.com/docs/guides/database/extensions/pg_net).
 - **Diagnostic cleanup:** the isolated database-only stack was stopped, its temporary work directories removed, volumes preserved and Docker Desktop left running. SQL confirmed zero scheduler jobs, zero named Vault secrets and `edge_armed=false`. The run remains `running`; before scheduling run 5, the existing runner is designed to mark abandoned runs failed and journal that action. Verify that result in run 5; it has not yet occurred.
+
+### Run 5 — 2026-12-30 14:11 -05:00 — pass
+
+- **Scheduled slot:** 2026-12-30 14:00
+- **Run IDs:** edge `96d3908b-731b-421d-ab85-ae2e850a2b63`, external `8a7ce711-f74b-4d84-9d59-f6a618ef9f60`
+- **Edge (Cron → pg_net):** succeeded, 241 records, 351 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 241 records, 185 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×52
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 241 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4981, search 30, graphql 5000 → core 4980, search 30, graphql 4984
+- **Anomalies and causes:**
+  - Closed abandoned edge run 21c98e80-1c75-4800-ac55-af794946ea02 from an earlier invocation.
+  - Skipped by organization token policy (external worker): Azure-Samples/copilot-sap-sales-order-verification, Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Fallback logging:** no `graphql_rest_fallback` events observed in either worker.
+- **Sync health:**
+  - edge: 7/9 succeeded, 2 failed (7d), 0 stuck, 0 expired leases, last success 241 records (delta 1), avg 373 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 241
+  - external: 9/9 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 241 records (delta 0), avg 177 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240 → 241 → 241
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
