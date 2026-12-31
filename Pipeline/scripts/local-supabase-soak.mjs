@@ -6,6 +6,7 @@ import { appendFile, copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } fro
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { redactSoakLog } from "./soak-log-redaction.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const pipelineRoot = path.resolve(scriptDirectory, "..");
@@ -32,8 +33,7 @@ const volatileKeys = new Set([
 ]);
 
 const secrets = [];
-const redact = (text) => secrets.reduce((value, secret) => value.replaceAll(secret, "[redacted]"), String(text))
-  .replace(/\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_secret_[\w-]+)/g, "[redacted]");
+const redact = (text) => redactSoakLog(text, secrets);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const progress = (message) => console.error(`[soak] ${redact(message)}`);
 
@@ -410,7 +410,8 @@ async function main() {
   if (!smoke && !token) {
     await writeEntry(runNumber, "blocked: token missing", {
       "Scheduled slot": slotLabel,
-      "Anomalies and causes": "The user-level environment variable `PPOSH_SOAK_GITHUB_TOKEN` is not set. No stack was started and no sync ran."
+      "Anomalies and causes": "The user-level environment variable `PPOSH_SOAK_GITHUB_TOKEN` is not set. No stack was started and no sync ran.",
+      "Edge runtime log": "not captured; stack was not started"
     });
     progress("blocked: token missing");
     process.exitCode = 2;
@@ -421,6 +422,7 @@ async function main() {
   let stackStarted = false;
   let env;
   let result;
+  let edgeLog = "not captured; stack was not started";
   const cleanup = [];
   try {
     if (smoke) {
@@ -466,7 +468,12 @@ async function main() {
           cleanup.push(`${action} failed`);
         }
       }
-      await saveEdgeLog(runNumber);
+      try {
+        edgeLog = await saveEdgeLog(runNumber);
+      } catch {
+        edgeLog = "capture failed; runtime log unavailable";
+        progress("Edge runtime log capture failed.");
+      }
       if (command("supabase", ["stop", "--workdir", workdir], { env, allowFailure: true }).status !== 0) {
         cleanup.push("supabase stop failed");
       }
@@ -482,6 +489,7 @@ async function main() {
   await writeEntry(runNumber, result.outcome, {
     "Scheduled slot": slotLabel,
     ...result.fields,
+    "Edge runtime log": edgeLog,
     "Cleanup": cleanup.length !== 0 ? cleanup.join("; ") : stackStarted
       ? "cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running"
       : "soak stack was not started; cron and Vault were not changed by this attempt; Docker Desktop left as-is"
@@ -492,11 +500,13 @@ async function main() {
 
 async function saveEdgeLog(runNumber) {
   const logs = command("docker", ["logs", `supabase_edge_runtime_${projectId}`], { allowFailure: true });
-  const lines = `${logs.stdout ?? ""}\n${logs.stderr ?? ""}`.split(/\r?\n/)
-    .map((line) => line.slice(Math.max(0, line.indexOf('{"ts"'))))
-    .filter((line) => line.startsWith('{"ts"'));
+  if (logs.error || logs.status !== 0) {
+    throw new Error("Unable to capture complete Edge Runtime logs.");
+  }
   await mkdir(logDirectory, { recursive: true });
-  await writeFile(path.join(logDirectory, `pposh-soak-run-${runNumber}-edge.log`), `${redact(lines.join("\n"))}\n`);
+  const file = path.join(logDirectory, `pposh-soak-run-${runNumber}-edge.log`);
+  await writeFile(file, redact(`${logs.stdout ?? ""}\n${logs.stderr ?? ""}`), { mode: 0o600 });
+  return smoke ? file : path.relative(repositoryRoot, file);
 }
 
 main().catch((error) => {

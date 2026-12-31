@@ -316,7 +316,7 @@ The runner picks the run number from the slot time (override with `-- --run N`) 
 
 `-- --smoke` exercises the same flow against the local fixture, with no token, in a separate project (`pposhsoaksmoke`, ports 57320–57329) and a temporary journal. It also runs the SQL acceptance fixture and database advisors.
 
-**Inspect** the journal and the per-run Edge logs in `soak/logs/` (not committed). Both workers emit JSON log lines carrying `runId`. While a stack is running, `experiment.sync_health` (private schema, `service_role` only) summarizes runs per mode: last success, recent failures, expired or stuck leases, attempts, record-count trend and duration.
+**Inspect** the journal for each run's Edge Runtime log path or a capture failure. `soak/logs/` is gitignored; the runner captures both container streams, including unstructured runtime errors, and redacts known credentials and recognizable credential patterns before writing. Redaction is best-effort: logs may still contain sensitive information, so inspect them before sharing and never commit them. Both workers emit JSON log lines carrying `runId`. While a stack is running, `experiment.sync_health` (private schema, `service_role` only) summarizes runs per mode: last success, recent failures, expired or stuck leases, attempts, record-count trend and duration.
 
 > [!NOTE]
 > Organization token-lifetime policies can reject the soak token for some repositories. Both workers skip those, as the production generator does. A label such as `-- --run 1v` records an uncounted verification run.
