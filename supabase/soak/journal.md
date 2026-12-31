@@ -241,3 +241,27 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - edge: 7/9 succeeded, 2 failed (7d), 0 stuck, 0 expired leases, last success 241 records (delta 1), avg 373 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 241
   - external: 9/9 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 241 records (delta 0), avg 177 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240 → 241 → 241
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
+
+### Run 6 — missed
+
+- **Scheduled slot:** 2026-12-31 10:00 -05:00
+- **Anomalies and causes:** No run was recorded at the scheduled time. The automation reached this session at 12:58; the cause of the delay is unverified. A separate late verification does not replace the missed slot without user approval.
+
+### Run 6-late — 2026-12-31 13:10 -05:00 — pass
+
+- **Scheduled slot:** unscheduled
+- **Run IDs:** edge `26f35f44-a154-4972-9b5c-2cf6a17539cd`, external `38e68059-365a-4ff7-910b-aee1e8a8f3a5`
+- **Edge (Cron → pg_net):** succeeded, 243 records, 443 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 243 records, 163 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×64
+- **Differences:** missing 0, extra 0, stable-field differences 0
+- **Last-good:** 243 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4982, search 30, graphql 5000 → core 4905, search 30, graphql 4977
+- **Anomalies and causes:**
+  - Edge REST fallback (batch_error, batch 0, 20 repositories): 502 <html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html>
+  - Skipped by organization token policy (external worker): Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Sync health:**
+  - edge: 8/10 succeeded, 2 failed (7d), 0 stuck, 0 expired leases, last success 243 records (delta 2), avg 382 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 241 → 243
+  - external: 10/10 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 243 records (delta 2), avg 176 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240 → 241 → 241 → 243
+- **Edge runtime log:** supabase\soak\logs\pposh-soak-run-6-late-edge.log
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
