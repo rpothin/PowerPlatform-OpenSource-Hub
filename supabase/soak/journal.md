@@ -265,3 +265,23 @@ The runner appends entries under "Runs". Causes of anomalies are added by hand a
   - external: 10/10 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 243 records (delta 2), avg 176 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 240 → 241 → 241 → 243
 - **Edge runtime log:** supabase\soak\logs\pposh-soak-run-6-late-edge.log
 - **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
+
+### Run 7 — 2026-12-31 14:11 -05:00 — fail
+
+- **Scheduled slot:** 2026-12-31 14:00
+- **Run IDs:** edge `b4654916-3e3d-4f9c-917e-953d4237c607`, external `8e2361a5-d7fb-4216-8ba9-3daa62df69a0`
+- **Edge (Cron → pg_net):** succeeded, 243 records, 365 s, 49 attempts, 0 detail failures
+- **External reference:** succeeded, 242 records, 157 s, 0 attempts, 0 detail failures
+- **pg_net:** final HTTP 200; all responses 200×54
+- **Differences:** missing 0, extra 1, stable-field differences 0
+- **Last-good:** 242 records; regressed: no; stuck or running runs: 0
+- **GitHub rate limit remaining:** core 4996, search 30, graphql 4977 → core 4995, search 30, graphql 4989
+- **Anomalies and causes:**
+  - Extra in Edge: gdcc/easyDataverse
+  - The cause of the one-record discrepancy is unverified. The runner's "regressed: no" check confirms that each successful run promoted its own complete staged record set; it does not establish that the 243-to-242 count change is harmless.
+  - Skipped by organization token policy (external worker): Azure-Samples/maf-workshop-in-a-day-ko, Azure/apim-lab, Azure/azure-functions-openapi-extension
+- **Sync health:**
+  - edge: 9/11 succeeded, 2 failed (7d), 0 stuck, 0 expired leases, last success 243 records (delta 0), avg 380 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 241 → 243 → 243
+  - external: 11/11 succeeded, 0 failed (7d), 0 stuck, 0 expired leases, last success 242 records (delta -1), avg 176 s, trend 240 → 240 → 240 → 240 → 240 → 240 → 241 → 241 → 243 → 242
+- **Edge runtime log:** supabase\soak\logs\pposh-soak-run-7-edge.log
+- **Cleanup:** cron unscheduled, Vault secret cleared, stack stopped (volumes kept); Docker Desktop left running
