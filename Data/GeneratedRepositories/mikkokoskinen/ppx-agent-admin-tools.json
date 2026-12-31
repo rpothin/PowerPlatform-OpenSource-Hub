@@ -28,7 +28,12 @@
   "fundingLinks": [],
   "isSecurityPolicyEnabled": false,
   "isTemplate": false,
-  "latestRelease": null,
+  "latestRelease": {
+    "name": "v0.5.0",
+    "tagName": "v0.5.0",
+    "url": "https://github.com/MikkoKoskinen/ppx-agent-admin-tools/releases/tag/v0.5.0",
+    "publishedAt": "2026-12-31T09:39:42Z"
+  },
   "primaryLanguage": {
     "name": "PowerShell"
   },
@@ -54,6 +59,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 10,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-30T11:08:30.990Z",
-  "_workflowRunId": "52737266351"
+  "_generatedAt": "2026-12-31T11:08:27.206Z",
+  "_workflowRunId": "52953595477"
 }
