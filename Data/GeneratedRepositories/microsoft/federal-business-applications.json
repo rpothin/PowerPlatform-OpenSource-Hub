@@ -30,13 +30,13 @@
   },
   "forkCount": 81,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": null,
   "primaryLanguage": {
     "name": "PowerShell"
   },
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/Federal-Business-Applications/security/policy",
   "stargazerCount": 224,
   "watchers": {
     "totalCount": 40
@@ -60,6 +60,6 @@
   "openedToContributionsIssues": 0,
   "popularityScore": 264,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-30T11:08:30.990Z",
-  "_workflowRunId": "52737266351"
+  "_generatedAt": "2026-12-31T11:08:27.206Z",
+  "_workflowRunId": "52953595477"
 }

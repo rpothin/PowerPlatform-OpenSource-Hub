@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-30T08:06:02Z",
+  "updatedAt": "2026-12-30T13:45:35Z",
   "url": "https://github.com/microsoft/Dataverse-skills",
   "codeOfConduct": {
     "key": "other",
@@ -30,7 +30,7 @@
   },
   "forkCount": 71,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "v1.20.0",
@@ -39,10 +39,10 @@
     "publishedAt": "2026-12-01T19:04:45Z"
   },
   "primaryLanguage": null,
-  "securityPolicyUrl": null,
+  "securityPolicyUrl": "https://github.com/microsoft/Dataverse-skills/security/policy",
   "stargazerCount": 277,
   "watchers": {
-    "totalCount": 4
+    "totalCount": 5
   },
   "topics": [
     "agent-skills",
@@ -64,8 +64,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 281,
+  "popularityScore": 282,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-30T11:08:30.990Z",
-  "_workflowRunId": "52737266351"
+  "_generatedAt": "2026-12-31T11:08:27.206Z",
+  "_workflowRunId": "52953595477"
 }

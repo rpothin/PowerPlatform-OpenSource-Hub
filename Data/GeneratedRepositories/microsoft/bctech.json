@@ -21,7 +21,7 @@
     "type": "Organization",
     "url": "https://github.com/microsoft"
   },
-  "updatedAt": "2026-12-23T15:59:01Z",
+  "updatedAt": "2026-12-30T16:30:25Z",
   "url": "https://github.com/microsoft/BCTech",
   "codeOfConduct": {
     "key": "other",
@@ -30,7 +30,7 @@
   },
   "forkCount": 391,
   "fundingLinks": [],
-  "isSecurityPolicyEnabled": false,
+  "isSecurityPolicyEnabled": true,
   "isTemplate": false,
   "latestRelease": {
     "name": "D365BC Troubleshooting Guides (TSG)",
@@ -41,8 +41,8 @@
   "primaryLanguage": {
     "name": "AL"
   },
-  "securityPolicyUrl": null,
-  "stargazerCount": 751,
+  "securityPolicyUrl": "https://github.com/microsoft/BCTech/security/policy",
+  "stargazerCount": 752,
   "watchers": {
     "totalCount": 120
   },
@@ -62,8 +62,8 @@
   "openedHelpWantedIssues": 0,
   "hasHelpWantedIssues": false,
   "openedToContributionsIssues": 0,
-  "popularityScore": 871,
+  "popularityScore": 872,
   "_schemaVersion": "1.0.0",
-  "_generatedAt": "2026-12-30T11:08:30.990Z",
-  "_workflowRunId": "52737266351"
+  "_generatedAt": "2026-12-31T11:08:27.206Z",
+  "_workflowRunId": "52953595477"
 }
